@@ -49,6 +49,10 @@
 
         <p>So I asked AI to build a web page that could tell me which star I was pointing my phone at. That’s how <a href="../../skyviewer-web/">SkyViewer Web</a> started.</p>
 
+        <p>This is what I love about building things with AI. It feels like you can pull almost anything out of thin air. I started with a question about a bright dot in the sky and ended up with a link I could open on my phone.</p>
+
+        <p>Once I could play with it, my prompts got a lot more specific. If I pinch to zoom in on a star and lift one finger, I want to keep dragging the sky with the other one. I’d never have thought to ask for that until I lost the star.</p>
+
         <h2>What would you type into Google?</h2>
         <p>Here’s a little experiment with the sky over Adelaide. Find the three stars in a short row near the bottom of the map. Now look up a bit, at the bright one in the circle.</p>
 
@@ -65,10 +69,12 @@
           <figcaption>SkyViewer’s map looking east from Adelaide on December 13, 2026, at 10 p.m. local time.</figcaption>
         </figure>
 
+        <p><a href="../../skyviewer-web/#adelaide">Explore this sky in SkyViewer</a>. The map opens on the same star at the same moment, with the clock in your time zone.</p>
+
         <p>It’s easy to point at that star. It’s surprisingly hard to describe it to a search engine. I wanted to be able to use my phone to do the pointing.</p>
 
         <h2>How the phone finds it</h2>
-        <p>The funny thing is that you can cover the camera lens and the names will still move as you turn the phone. The browser uses the time and your location to work out where the stars should be. The compass and motion sensors tell it which part of the sky to draw over the camera view.</p>
+        <p>The funny thing is that you can cover the camera lens and the names will still move as you turn the phone. SkyViewer uses a star catalog and a library called <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a> to work out where the stars should be at your location and time. The compass and motion sensors tell it which part of the sky to draw over the camera view.</p>
 
         <p>That also explains why a label can land a little to the left of the star. If the compass is off, the whole sky is off. The camera has no idea there’s a star in the picture.</p>
 
