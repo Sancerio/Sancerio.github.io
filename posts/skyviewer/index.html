@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Do I really need an app to name a star? · Sancerio</title>
+  <meta name="author" content="Sancerio">
+  <meta name="description" content="I’d used SkyViewer in Oman. Looking up at the stars in Adelaide, I wondered how much of that experience I could fit into a web page.">
+  <link rel="canonical" href="https://sancerio.github.io/posts/skyviewer/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Do I really need an app to name a star?">
+  <meta property="og:description" content="A night sky in Adelaide, an app I’d used in Oman, and a little experiment with the browser on my phone.">
+  <meta property="og:url" content="https://sancerio.github.io/posts/skyviewer/">
+  <meta property="og:image" content="https://sancerio.github.io/posts/skyviewer/adelaide-names.jpg">
+  <meta property="og:image:alt" content="Rigel and its neighbors on the SkyViewer map for Adelaide">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="story.css">
+  <link rel="icon" href="../../assets/img/favicon.png">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-head">
+      <span class="mono" aria-hidden="true">S</span>
+      <a class="brand" href="../../">Sancerio</a>
+      <nav>
+        <a href="../../#writing">Writing</a>
+        <a href="../../skyviewer-web/">Open SkyViewer</a>
+      </nav>
+    </header>
+
+    <main>
+      <article>
+        <p class="eyebrow">SkyViewer <span>·</span> <time datetime="2026-12-13">December 13, 2026</time></p>
+        <h1>Do I really need an app to name a star?</h1>
+
+        <p>We were looking up at the stars in Adelaide, South Australia, when I thought of an app I’d used in Oman. It was called SkyViewer. You pointed your phone at the sky and it put names to the stars you were looking at.</p>
+
+        <p>The trouble is, by the time I think of downloading a stargazing app, I’m already outside. I usually have one question. <em>What’s that bright one?</em></p>
+
+        <p>That night in Adelaide I wondered if I even needed a native app for that. Could a web page do the same thing? If it could, I’d only have to send a link to the person next to me.</p>
+
+        <p>So I spent considerably longer building <a href="../../skyviewer-web/">SkyViewer Web</a> than it would have taken me to install an app.</p>
+
+        <h2>What would you type into Google?</h2>
+        <p>Here’s a little experiment with the sky over Adelaide. Find the three stars in a short row near the bottom of the map. Now look up a bit, at the bright one in the circle.</p>
+
+        <figure>
+          <details>
+            <summary>
+              <img class="plain" src="adelaide.jpg" width="1504" height="960" alt="Three stars form a slanted row below a bright star in the center of the map.">
+              <img class="named" src="adelaide-names.jpg" width="1504" height="960" alt="The same sky with star names and constellation lines.">
+              <span class="reveal">Show star names</span>
+              <span class="conceal">Hide star names</span>
+            </summary>
+            <p>That’s <strong>Rigel</strong>, in Orion. Now I know what to Google.</p>
+          </details>
+          <figcaption>SkyViewer’s map looking east from Adelaide on December 13, 2026, at 10 p.m. local time.</figcaption>
+        </figure>
+
+        <p>It’s easy to point at that star. It’s surprisingly hard to describe it to a search engine. I wanted to be able to use my phone to do the pointing.</p>
+
+        <h2>How the phone finds it</h2>
+        <p>The funny thing is that you can cover the camera lens and the names will still move as you turn the phone. The browser uses the time and your location to work out where the stars should be. The compass and motion sensors tell it which part of the sky to draw over the camera view.</p>
+
+        <p>That also explains why a label can land a little to the left of the star. If the compass is off, the whole sky is off. The camera has no idea there’s a star in the picture.</p>
+
+        <p>One wrinkle with my “just send a link” idea is that on some phones, opening the link and tapping <strong>Start stargazing</strong> gets you a small interview. Can the page use your motion sensors? Where are you? Can it use your camera?</p>
+
+        <p>So I put <strong>Explore without camera</strong> on the first screen. Pick Adelaide and you can drag the sky around without answering any of those questions. You can even move the clock forward to see what’ll be up later tonight.</p>
+
+        <p>Anyway, <a href="../../skyviewer-web/">here’s the link</a>. I think this is the one side project where I’m happy if you use it for thirty seconds, put your phone back in your pocket and look up again.</p>
+      </article>
+    </main>
+
+    <footer class="site-foot">
+      <a href="../../#writing">← All writing</a>
+      <a href="https://github.com/Sancerio/skyviewer-web">SkyViewer on GitHub</a>
+    </footer>
+  </div>
+</body>
+</html>
