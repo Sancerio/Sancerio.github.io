@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Do I really need an app to name a star? · Sancerio</title>
   <meta name="author" content="Sancerio">
-  <meta name="description" content="I’d used SkyViewer in Oman. Looking up at the stars in Adelaide, I wondered how much of that experience I could fit into a web page.">
+  <meta name="description" content="Zahid showed me SkyViewer at Sandglass Camp in Oman. One night after the gym in Adelaide, I wondered if I could do the same thing in a browser.">
   <link rel="canonical" href="https://sancerio.github.io/posts/skyviewer/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Do I really need an app to name a star?">
@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="../../assets/style.css">
   <link rel="stylesheet" href="story.css">
   <link rel="icon" href="../../assets/img/favicon.png">
+  <script defer src="compare.js"></script>
 </head>
 <body>
   <div class="wrap">
@@ -37,20 +38,51 @@
         <p class="eyebrow">SkyViewer <span>·</span> <time datetime="2026-12-13">December 13, 2026</time></p>
         <h1>Do I really need an app to name a star?</h1>
 
-        <p>We were looking up at the stars in Adelaide, South Australia, and it took me right back to Oman.</p>
+        <p>I’d just got back from the gym in Adelaide, South Australia. The neighbourhood was dark, and looking south I could see so many stars. For a moment I was back in the dunes in Oman.</p>
+
+        <figure class="portrait">
+          <div class="compare">
+            <img src="adelaide-night.jpg" width="3024" height="4032" alt="A field of stars across a hazy blue night sky in Adelaide.">
+            <img class="map" src="adelaide-map.svg" width="3024" height="4032" alt="SkyViewer places Antares near the bottom, Shaula in the middle and Nunki near the top right.">
+            <span class="divider" aria-hidden="true"></span>
+            <input type="range" min="0" max="100" value="26" aria-label="Adelaide photograph. Slide left for the full map or right to remove labels.">
+          </div>
+          <div class="gesture" aria-hidden="true">↔ Drag across the sky to compare</div>
+          <figcaption>Adelaide, September 11, 2026, at 9:47 p.m. I found this one in Google Photos. This view faces roughly west. The bright star near the bottom is Antares.</figcaption>
+        </figure>
+
+        <p>In November 2023, I stayed at <a href="https://www.google.com/maps/place/Sandglass+Camp/@22.5015847,58.7074869,17z/data=!4m6!3m5!1s0x3e90130c79eba303:0xe9dfac1c4763ae46!8m2!3d22.5015847!4d58.7074869!16s%2Fg%2F11lkc2hv8p">Sandglass Camp</a> in Oman. Zahid, the host, introduced me to an app called SkyViewer.</p>
 
         <p>In Singapore, I can look up on a cloudless night and see a handful of bright stars with big gaps between them. The city’s light pollution washes out the fainter ones.</p>
 
         <figure class="oman">
           <img src="oman-dusk.jpg" width="4096" height="3072" alt="A point of light in the blue evening sky above sand dunes and low shrubs in Oman.">
-          <figcaption>Oman, November 15, 2023. The dunes at 5:55 p.m.</figcaption>
+          <figcaption>The dunes at Sandglass Camp, November 15, 2023, at 5:55 p.m.</figcaption>
         </figure>
 
         <p>On a clear night in Oman, those gaps were full of stars. I’d pick out a particularly bright one and watch it twinkle. The longer I looked, the more tiny points of light I could see around it. It was beautiful.</p>
 
-        <p>I’d used an app called SkyViewer in Oman to put names to some of those stars just by pointing my phone at them. Back in Adelaide, I had the same question. <em>What’s that bright one?</em></p>
+        <p>I could pick any one of those stars, point my phone at it and see its name on the screen.</p>
 
-        <p>By the time I think of downloading a stargazing app, I’m already outside. That night I wondered if I even needed a native app for that. Could a web page do the same thing? If it could, I’d only have to send a link to the person next to me.</p>
+        <h2 id="oman">What was that bright dot in Oman?</h2>
+        <p>The thumbnail of this photo in Google Photos looks almost black. Open it up and there’s a bright dot on the right, with dozens of fainter ones scattered around it.</p>
+
+        <figure class="oman">
+          <div class="compare">
+            <img src="oman-night.jpg" width="4032" height="3024" alt="Stars in a dark sky, with a much brighter point on the right.">
+            <img class="map" src="oman-map.svg" width="4032" height="3024" alt="Jupiter on the right, Mirach near the centre and Cassiopeia on the left.">
+            <span class="divider" aria-hidden="true"></span>
+            <input type="range" min="0" max="100" value="26" aria-label="Oman photograph. Slide left for the full map or right to remove labels.">
+          </div>
+          <div class="gesture" aria-hidden="true">↔ Drag across the sky to compare</div>
+          <p>That bright dot was <strong>Jupiter</strong>. On the left, the sideways W is Cassiopeia.</p>
+          <figcaption>Sandglass Camp, 8:50 p.m. The night photo had a time but no GPS tag. I used the location from the photo of the dunes and lined up SkyViewer’s map with the stars.</figcaption>
+        </figure>
+
+        <h2>Back in Adelaide</h2>
+        <p>Looking south that night, I caught myself asking the same question again. <em>What’s that bright one?</em></p>
+
+        <p>Did I really need to download an app just to name one star? If a web page could do it, the next time someone asked me what I was looking at, I could send them a link.</p>
 
         <p>So I asked AI to build a web page that could tell me which star I was pointing my phone at. That’s how <a href="../../skyviewer-web/">SkyViewer Web</a> started.</p>
 
@@ -58,35 +90,18 @@
 
         <p>Once I could play with it, my prompts got a lot more specific. If I pinch to zoom in on a star and lift one finger, I want to keep dragging the sky with the other one. I’d never have thought to ask for that until I lost the star.</p>
 
-        <h2 id="oman">What did we see in Oman?</h2>
-        <p>The thumbnail of this photo in Google Photos looks almost black. Open it up and there’s a bright dot on the right, with dozens of fainter ones scattered around it.</p>
-
-        <figure class="oman">
-          <details>
-            <summary>
-              <img src="oman-night.jpg" width="4032" height="3024" alt="Stars in a dark sky, with a much brighter point of light on the right.">
-              <img class="named overlay" src="oman-map.svg" width="800" height="600" alt="SkyViewer identifies Jupiter on the right, Hamal to its upper left, Mirach near the centre, Caph on the left and Algol below.">
-              <span class="reveal">Show SkyViewer map</span>
-              <span class="conceal">Hide map</span>
-            </summary>
-            <p>That bright dot was <strong>Jupiter</strong>. On the left, the sideways W is Cassiopeia.</p>
-          </details>
-          <figcaption>Same evening, 8:50 p.m. local time. The photo has a timestamp but no location, so I used the spot where we took the dusk photo and lined up SkyViewer’s map with the stars in the frame.</figcaption>
-        </figure>
-
         <h2>What would you type into Google?</h2>
-        <p>Here’s a little experiment with the sky over Adelaide. Find the three stars in a short row near the bottom of the map. Now look up a bit, at the bright one in the circle.</p>
+        <p>For a little experiment, I set SkyViewer to a different night in Adelaide and turned the map east. Find the three stars in a short row near the bottom of the map. Now look up a bit, at the bright one in the circle.</p>
 
-        <figure>
-          <details>
-            <summary>
-              <img class="plain" src="adelaide.jpg" width="1504" height="960" alt="Three stars form a slanted row below a bright star in the center of the map.">
-              <img class="named" src="adelaide-names.jpg" width="1504" height="960" alt="The same sky with star names and constellation lines.">
-              <span class="reveal">Show star names</span>
-              <span class="conceal">Hide star names</span>
-            </summary>
-            <p>That’s <strong>Rigel</strong>, in Orion. Now I know what to Google.</p>
-          </details>
+        <figure class="chart">
+          <div class="compare">
+            <img src="adelaide.jpg" width="1504" height="960" alt="Three stars in a slanted row below a bright star in the centre of the map.">
+            <img class="map" src="adelaide-names.jpg" width="1504" height="960" alt="Rigel above the three stars of Orion’s Belt.">
+            <span class="divider" aria-hidden="true"></span>
+            <input type="range" min="0" max="100" value="26" aria-label="Adelaide example. Slide left for the full map or right to remove labels.">
+          </div>
+          <div class="gesture" aria-hidden="true">↔ Drag across the sky to compare</div>
+          <p>That’s <strong>Rigel</strong>, in Orion. Now I know what to Google.</p>
           <figcaption>SkyViewer’s map looking east from Adelaide on December 13, 2026, at 10 p.m. local time.</figcaption>
         </figure>
 
