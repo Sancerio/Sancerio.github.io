@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" fill="none">
+ <defs>
+  <radialGradient id="sky" cx=".62" cy=".72" r=".66"><stop stop-color="#785675"/><stop offset=".32" stop-color="#2a395d"/><stop offset="1" stop-color="#11192d" stop-opacity="0"/></radialGradient>
+  <radialGradient id="glow"><stop stop-color="#ffd992" stop-opacity=".52"/><stop offset="1" stop-color="#ffad55" stop-opacity="0"/></radialGradient>
+  <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".27" stop-color="white"/><stop offset=".87" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+  <linearGradient id="tail" x2="1" y2="0"><stop stop-color="#fff"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+  <mask id="edges"><path fill="url(#fade)" d="M0 0h600v300H0z"/></mask>
+  <path id="pine" d="M0 0l-6 20 3-1-7 15 5-2-8 17h26L5 32l5 2-7-15 3 1z"/>
+  <path id="star" d="M0-5L1-1 5 0 1 1 0 5-1 1-5 0-1-1Z" fill="#d4ebff"/>
+ </defs>
+ <g mask="url(#edges)">
+  <path fill="url(#sky)" d="M0 0h600v290H0z"/>
+  <g fill="#bbd9ff">
+   <circle cx="76" cy="117" r="1" opacity=".5"/>
+   <circle cx="333" cy="70" r="0.9" opacity=".4"/>
+   <circle cx="470" cy="68" r="0.65" opacity=".6"/>
+   <circle cx="412" cy="144" r="1" opacity=".9"/>
+   <circle cx="416" cy="168" r="0.65" opacity=".5"/>
+   <circle cx="335" cy="41" r="0.9" opacity=".9"/>
+   <circle cx="291" cy="92" r="0.9" opacity=".5"/>
+   <circle cx="568" cy="58" r="0.9" opacity=".8"/>
+   <circle cx="554" cy="113" r="0.65" opacity=".8"/>
+   <circle cx="222" cy="95" r="1" opacity=".9"/>
+   <circle cx="570" cy="111" r="0.9" opacity=".9"/>
+   <circle cx="299" cy="167" r="0.65" opacity=".3"/>
+   <circle cx="160" cy="136" r="1.3" opacity=".5"/>
+   <circle cx="446" cy="46" r="0.9" opacity=".7"/>
+   <circle cx="76" cy="39" r="1" opacity=".9"/>
+   <circle cx="252" cy="167" r="0.65" opacity=".9"/>
+   <circle cx="556" cy="181" r="0.9" opacity=".5"/>
+   <circle cx="520" cy="128" r="0.9" opacity=".6"/>
+   <circle cx="281" cy="146" r="1" opacity=".3"/>
+   <circle cx="261" cy="154" r="0.9" opacity=".8"/>
+   <circle cx="435" cy="113" r="1.3" opacity=".5"/>
+   <circle cx="143" cy="123" r="1" opacity=".8"/>
+   <circle cx="523" cy="19" r="1" opacity=".9"/>
+   <circle cx="195" cy="57" r="0.9" opacity=".6"/>
+   <circle cx="174" cy="19" r="1.3" opacity=".9"/>
+   <circle cx="463" cy="52" r="0.9" opacity=".8"/>
+   <circle cx="305" cy="141" r="1" opacity=".7"/>
+   <circle cx="205" cy="64" r="0.65" opacity=".3"/>
+   <circle cx="306" cy="84" r="0.65" opacity=".9"/>
+   <circle cx="378" cy="177" r="0.9" opacity=".8"/>
+   <circle cx="236" cy="69" r="0.9" opacity=".9"/>
+   <circle cx="210" cy="181" r="0.65" opacity=".4"/>
+   <circle cx="357" cy="130" r="1" opacity=".3"/>
+   <circle cx="270" cy="143" r="1" opacity=".8"/>
+   <circle cx="98" cy="38" r="0.9" opacity=".5"/>
+   <circle cx="450" cy="125" r="0.65" opacity=".3"/>
+   <circle cx="418" cy="169" r="1" opacity=".9"/>
+   <circle cx="394" cy="40" r="0.9" opacity=".9"/>
+   <circle cx="543" cy="129" r="0.65" opacity=".3"/>
+   <circle cx="102" cy="111" r="1" opacity=".7"/>
+   <circle cx="396" cy="183" r="0.65" opacity=".9"/>
+   <circle cx="362" cy="90" r="0.9" opacity=".5"/>
+   <circle cx="225" cy="95" r="0.9" opacity=".9"/>
+   <circle cx="455" cy="41" r="1" opacity=".9"/>
+   <circle cx="258" cy="68" r="1" opacity=".9"/>
+   <circle cx="150" cy="84" r="1" opacity=".6"/>
+   <circle cx="229" cy="151" r="0.9" opacity=".4"/>
+   <circle cx="300" cy="118" r="0.65" opacity=".8"/>
+   <circle cx="232" cy="73" r="0.65" opacity=".6"/>
+   <circle cx="342" cy="42" r="1" opacity=".5"/>
+   <circle cx="252" cy="110" r="0.9" opacity=".6"/>
+   <circle cx="178" cy="140" r="1" opacity=".4"/>
+   <circle cx="421" cy="172" r="1" opacity=".8"/>
+   <circle cx="234" cy="180" r="1" opacity=".5"/>
+   <circle cx="454" cy="84" r="1.3" opacity=".7"/>
+   <circle cx="216" cy="112" r="1.3" opacity=".4"/>
+   <circle cx="138" cy="90" r="0.65" opacity=".9"/>
+   <circle cx="359" cy="71" r="1" opacity=".6"/>
+   <circle cx="140" cy="163" r="1" opacity=".4"/>
+   <circle cx="188" cy="63" r="1.3" opacity=".8"/>
+   <circle cx="199" cy="139" r="0.9" opacity=".9"/>
+   <circle cx="541" cy="174" r="0.9" opacity=".8"/>
+   <circle cx="202" cy="170" r="0.65" opacity=".3"/>
+   <circle cx="56" cy="150" r="1.3" opacity=".7"/>
+   <circle cx="301" cy="141" r="0.9" opacity=".3"/>
+   <circle cx="552" cy="101" r="0.9" opacity=".6"/>
+   <circle cx="460" cy="35" r="0.65" opacity=".7"/>
+   <circle cx="147" cy="94" r="0.65" opacity=".4"/>
+   <circle cx="207" cy="117" r="1.3" opacity=".3"/>
+   <circle cx="147" cy="159" r="1.3" opacity=".6"/>
+   <circle cx="571" cy="72" r="1.3" opacity=".7"/>
+  </g>
+  <use href="#star" x="116" y="122"/><use href="#star" x="299" y="53"/><use href="#star" x="497" y="119"/><use href="#star" x="351" y="138"/>
+  <path d="M183 100l88-43" stroke="url(#tail)" stroke-width="1.5"/><use href="#star" x="183" y="100"/>
+  <circle cx="412" cy="76" r="66" fill="url(#glow)" opacity=".45"/>
+  <path d="M421 49a29 29 0 1 0 19 43 30 30 0 0 1-19-43" fill="#ffe7b8"/>
+  <path fill="#242f49" d="M0 192l105-31 35 10 50-19 62 33 92-26 39 12 85-39 132 50v85H0z"/>
+  <path fill="#19233a" d="M0 173l108 29 57-16 84 21 64-14 39 6 127-34 121 24v94H0z"/>
+  <g fill="#11192b">
+   <use href="#pine" x="200" y="182"/><use href="#pine" x="215" y="173"/><use href="#pine" x="231" y="190"/>
+   <use href="#pine" x="448" y="167"/><use href="#pine" x="465" y="152"/><use href="#pine" x="479" y="164"/>
+   <path d="M0 201q140-4 271 28l329-56v107H0z"/>
+  </g>
+  <path d="M280 192h84v48h-84z" fill="#1e2435"/>
+  <path d="M353 191l33-37 33 37v42h-66" fill="#343144"/>
+  <path d="M292 151h94l-34 43h-96z" fill="#101420"/>
+  <path d="M264 186l29-36h94l36 42" stroke="#817082" stroke-width="3"/>
+  <path d="M311 159v-24h12v24m25 36 38-43 39 44" stroke="#101421" stroke-width="6"/>
+  <circle cx="385" cy="197" r="48" fill="url(#glow)"/>
+  <path d="M373 187h24v24h-24zM292 201h17v12h-17zm29 0h17v12h-17z" fill="#ffce81"/>
+  <path d="M385 186v27m-13-17h27m-99 4v15m30-15v15" stroke="#643e34" stroke-width="2"/>
+  <g fill="#0a0d15">
+   <use href="#pine" transform="translate(249 155) scale(1.9)"/><use href="#pine" transform="translate(225 185) scale(1.4)"/>
+   <use href="#pine" transform="translate(446 172) scale(1.4)"/><use href="#pine" transform="translate(488 123) scale(2.1)"/><use href="#pine" transform="translate(518 148) scale(1.6)"/>
+   <path d="M0 194q131 54 325 34t275-40v112H0z"/>
+  </g>
+ </g>
+</svg>
