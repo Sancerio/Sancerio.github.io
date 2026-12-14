@@ -57,13 +57,19 @@ figcaption { color: #abbccd; font-size: .8rem; line-height:1.64; margin-top:.72r
 .compare img { display:block; width:100%; height:auto; object-fit:cover; }
 .compare .map { position:absolute; inset:0; height:100%; }
 .compare input, .divider { display:none; }
+.interactive {
+  cursor: ew-resize;
+  touch-action: pan-y pinch-zoom;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.interactive > * { pointer-events: none; }
 .interactive .map { clip-path:inset(0 0 0 var(--split)); }
 .interactive input {
   display:block; position:absolute; inset:0; margin:0; width:100%; height:100%;
-  opacity:0; cursor:ew-resize; touch-action:pan-y; appearance:none;
+  opacity:0;
 }
-.interactive input::-webkit-slider-thumb { appearance:none; width:1px; height:100%; }
-.interactive input::-moz-range-thumb { width:1px; height:100%; border:0; }
 .interactive:focus-within { outline:2px solid var(--mint); outline-offset:-3px; }
 .split .divider {
   display:block; position:absolute; inset:0 auto 0 var(--split); width:1px;

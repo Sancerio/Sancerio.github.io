@@ -33,6 +33,46 @@ for (const frame of document.querySelectorAll(".compare")) {
     buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(selected === i)));
     frame.classList.toggle("split", selected === 1);
   }
+  // Safari can treat a swipe on the native range track as a single tap.
+  // Use the full picture for pointing, keeping the range for keyboard and AT.
+  let drag = null;
+  function moveLine(x) {
+    const bounds = frame.getBoundingClientRect();
+    if (!bounds.width) return;
+    slider.value = Math.round(100 * (x - bounds.left) / bounds.width);
+    update();
+  }
+  frame.addEventListener("pointerdown", event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, moving: false };
+    frame.setPointerCapture(event.pointerId);
+    if (event.pointerType === "mouse") slider.focus({ preventScroll: true });
+  });
+  frame.addEventListener("pointermove", event => {
+    if (drag?.id !== event.pointerId) return;
+    if (!drag.moving) {
+      const dx = Math.abs(event.clientX - drag.x);
+      const dy = Math.abs(event.clientY - drag.y);
+      if (Math.max(dx, dy) < 4) return;
+      // Leave vertical gestures to the page without moving the divider.
+      if (dy > dx) {
+        drag = null;
+        return;
+      }
+      drag.moving = true;
+    }
+    moveLine(event.clientX);
+  });
+  frame.addEventListener("pointerup", event => {
+    if (drag?.id !== event.pointerId) return;
+    drag = null;
+    moveLine(event.clientX);
+  });
+  function cancelDrag(event) {
+    if (drag?.id === event.pointerId) drag = null;
+  }
+  frame.addEventListener("pointercancel", cancelDrag);
+  frame.addEventListener("lostpointercapture", cancelDrag);
   slider.addEventListener("input", update);
   update();
   frame.classList.add("interactive");
