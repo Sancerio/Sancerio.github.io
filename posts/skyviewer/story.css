@@ -48,3 +48,8 @@ figcaption { margin-top: 0.65rem; font-size: 0.8rem; line-height: 1.55; }
   summary img { aspect-ratio: 300 / 480; }
   figure { max-width: 20rem; margin-inline: auto; }
 }
+
+figure.oman { max-width: none; }
+.oman img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; }
+.oman > img { border-radius: var(--r-card); }
+.oman .overlay { position: absolute; inset: 0; pointer-events: none; }
