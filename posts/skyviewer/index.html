@@ -18,9 +18,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="../../assets/style.css">
-  <link rel="stylesheet" href="story.css">
+  <link rel="stylesheet" href="story.css?v=2">
   <link rel="icon" href="../../assets/img/favicon.png">
-  <script defer src="compare.js"></script>
+  <script defer src="compare.js?v=2"></script>
 </head>
 <body>
   <div class="wrap">
@@ -29,43 +29,50 @@
       <a class="brand" href="../../">Sancerio</a>
       <nav>
         <a href="../../#writing">Writing</a>
-        <a href="../../skyviewer-web/">Open SkyViewer</a>
+        <a href="../../skyviewer-web/">Open SkyViewer <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
 
     <main>
       <article>
-        <p class="eyebrow">SkyViewer <span>·</span> <time datetime="2026-12-13">December 13, 2026</time></p>
-        <h1>Do I really need an app to name a star?</h1>
+        <header class="cover">
+          <img src="oman-dusk.jpg" width="4096" height="3072" fetchpriority="high" alt="A point of light over the dunes at Sandglass Camp in Oman at dusk.">
+          <div class="headline">
+            <p class="eyebrow">SkyViewer <span>·</span> <time datetime="2026-12-13">December 13, 2026</time></p>
+            <h1>Do I really need an app to <em>name a star?</em></h1>
+          </div>
+          <p class="credit">Sandglass Camp, Oman &nbsp; · &nbsp; November 15, 2023 &nbsp; · &nbsp; 5:55 p.m.</p>
+        </header>
 
-        <p>I’d just got back from the gym in Adelaide, South Australia. The neighbourhood was dark, and looking south I could see so many stars. For a moment I was back in the dunes in Oman.</p>
+        <div class="opening">
+          <div class="lead">
+            <p>I’d just got back from the gym in Adelaide, South Australia. The neighbourhood was dark. I looked towards the southwest and saw so many stars. For a moment I was back in the dunes in Oman.</p>
 
-        <figure class="portrait">
+            <p>I found this Adelaide photo in my camera roll later. Drag the line across it to see where the stars fall on SkyViewer’s map.</p>
+          </div>
+          <figure class="portrait">
           <div class="compare">
             <img src="adelaide-night.jpg" width="3024" height="4032" alt="A field of stars across a hazy blue night sky in Adelaide.">
             <img class="map" src="adelaide-map.svg" width="3024" height="4032" alt="SkyViewer places Antares near the bottom, Shaula in the middle and Nunki near the top right.">
             <span class="divider" aria-hidden="true"></span>
             <input type="range" min="0" max="100" value="26" aria-label="Adelaide photograph. Slide left for the full map or right to remove labels.">
           </div>
-          <div class="gesture" aria-hidden="true">↔ Drag across the sky to compare</div>
-          <figcaption>Adelaide, September 11, 2026, at 9:47 p.m. I found this one in Google Photos. This view faces roughly west. The bright star near the bottom is Antares.</figcaption>
+          <figcaption>Adelaide, September 11, 2026, at 9:47 p.m. This photo looks just south of west. The bright star near the bottom is Antares.</figcaption>
         </figure>
 
+        </div>
+
+        <h2>A night at Sandglass Camp</h2>
         <p>In November 2023, I stayed at <a href="https://www.google.com/maps/place/Sandglass+Camp/@22.5015847,58.7074869,17z/data=!4m6!3m5!1s0x3e90130c79eba303:0xe9dfac1c4763ae46!8m2!3d22.5015847!4d58.7074869!16s%2Fg%2F11lkc2hv8p">Sandglass Camp</a> in Oman. Zahid, the host, introduced me to an app called SkyViewer.</p>
 
         <p>In Singapore, I can look up on a cloudless night and see a handful of bright stars with big gaps between them. The city’s light pollution washes out the fainter ones.</p>
-
-        <figure class="oman">
-          <img src="oman-dusk.jpg" width="4096" height="3072" alt="A point of light in the blue evening sky above sand dunes and low shrubs in Oman.">
-          <figcaption>The dunes at Sandglass Camp, November 15, 2023, at 5:55 p.m.</figcaption>
-        </figure>
 
         <p>On a clear night in Oman, those gaps were full of stars. I’d pick out a particularly bright one and watch it twinkle. The longer I looked, the more tiny points of light I could see around it. It was beautiful.</p>
 
         <p>I could pick any one of those stars, point my phone at it and see its name on the screen.</p>
 
         <h2 id="oman">What was that bright dot in Oman?</h2>
-        <p>The thumbnail of this photo in Google Photos looks almost black. Open it up and there’s a bright dot on the right, with dozens of fainter ones scattered around it.</p>
+        <p>This photo looks almost black in Google Photos. Open it up and there’s a bright dot on the right, with dozens of fainter ones scattered around it.</p>
 
         <figure class="oman">
           <div class="compare">
@@ -74,13 +81,12 @@
             <span class="divider" aria-hidden="true"></span>
             <input type="range" min="0" max="100" value="26" aria-label="Oman photograph. Slide left for the full map or right to remove labels.">
           </div>
-          <div class="gesture" aria-hidden="true">↔ Drag across the sky to compare</div>
           <p>That bright dot was <strong>Jupiter</strong>. On the left, the sideways W is Cassiopeia.</p>
-          <figcaption>Sandglass Camp, 8:50 p.m. The night photo had a time but no GPS tag. I used the location from the photo of the dunes and lined up SkyViewer’s map with the stars.</figcaption>
+          <figcaption>Sandglass Camp, November 15, 2023, at 8:50 p.m. The night photo had a time but no GPS tag. I used the location from the dusk photo at the top of this page and lined up SkyViewer’s map with the stars.</figcaption>
         </figure>
 
         <h2>Back in Adelaide</h2>
-        <p>Looking south that night, I caught myself asking the same question again. <em>What’s that bright one?</em></p>
+        <p>Looking up after the gym, I caught myself asking the same question again. <em>What’s that bright one?</em></p>
 
         <p>Did I really need to download an app just to name one star? If a web page could do it, the next time someone asked me what I was looking at, I could send them a link.</p>
 
@@ -100,12 +106,14 @@
             <span class="divider" aria-hidden="true"></span>
             <input type="range" min="0" max="100" value="26" aria-label="Adelaide example. Slide left for the full map or right to remove labels.">
           </div>
-          <div class="gesture" aria-hidden="true">↔ Drag across the sky to compare</div>
           <p>That’s <strong>Rigel</strong>, in Orion. Now I know what to Google.</p>
           <figcaption>SkyViewer’s map looking east from Adelaide on December 13, 2026, at 10 p.m. local time.</figcaption>
         </figure>
 
-        <p><a href="../../skyviewer-web/#adelaide">Explore this sky in SkyViewer</a>. The map opens on the same star at the same moment, with the clock in your time zone.</p>
+        <div class="launch">
+          <a href="../../skyviewer-web/#adelaide">Explore this sky in SkyViewer <span aria-hidden="true">↗</span></a>
+          <small>Opens on Rigel at the same moment, shown in your time zone.</small>
+        </div>
 
         <p>It’s easy to point at that star. It’s surprisingly hard to describe it to a search engine. I wanted to be able to use my phone to do the pointing.</p>
 
@@ -118,7 +126,8 @@
 
         <p>That’s why <strong>Explore without camera</strong> is right there on the first screen. Pick Adelaide and you can drag the sky around without answering any of those questions. You can even move the clock forward to see what’ll be up later tonight.</p>
 
-        <p>Anyway, <a href="../../skyviewer-web/">here’s the link</a>. I think this is the one side project where I’m happy if you use it for thirty seconds, put your phone back in your pocket and look up again.</p>
+        <p>I think this is the one side project where I’m happy if you use it for thirty seconds, put your phone back in your pocket and look up again.</p>
+        <div class="launch"><a href="../../skyviewer-web/">Open SkyViewer <span aria-hidden="true">↗</span></a></div>
       </article>
     </main>
 
