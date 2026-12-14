@@ -83,7 +83,7 @@ figcaption { color: #abbccd; font-size: .8rem; line-height:1.64; margin-top:.72r
 }
 .tools button:hover { background:#23354c; }
 .tools button[aria-pressed="true"] { background: #244644; color:#b7ffec; }
-.tools .expand { width:44px; padding:0; margin-left:auto; display:grid; place-items:center; }
+.tools .expand { flex:0 0 44px; width:44px; padding:0; margin-left:auto; display:grid; place-items:center; }
 .tools button:focus-visible { outline:2px solid var(--mint); outline-offset:1px; }
 dialog { border:none; margin:auto; padding:0; background:transparent; width:min(96vw, (100dvh - 90px) * 4 / 3); max-width:none; max-height:98dvh; }
 dialog.portrait { width:min(96vw, (100dvh - 90px) * 3 / 4); }
@@ -119,7 +119,7 @@ html:has(dialog[open]) { overflow:hidden; }
   .site-head nav a {padding-inline:.2rem;}
   .site-head nav span {display:none;}
 }
-@media (max-height:420px) {
+@media (max-height:520px) {
   dialog.portrait {width:min(94vw, (100dvh - 68px) * .75); overflow:visible;}
   dialog.portrait .viewer {overflow:visible;}
   dialog.portrait .tools {width:90vw; max-width:360px; position:relative; left:50%; transform:translateX(-50%); background:#111c2a; border-radius:12px;}
