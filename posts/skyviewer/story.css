@@ -12,7 +12,6 @@ body { background: var(--bg); }
 .wrap { max-width: none; padding: 0; }
 .site-head, .site-foot, .opening { width: min(60rem, 100% - var(--gutter) * 2); margin-inline: auto; }
 .site-head { position: absolute; z-index: 1; inset: 0 0 auto; padding-top: 1.2rem; }
-.site-head .mono { width: 2rem; height: 2rem; border-radius: 50%; color: var(--ink); border-color: #ffffff5c; background: #111d3090; }
 .site-head nav { align-items: center; }
 .site-head nav a { background: transparent; border: 1px solid transparent; color: var(--ink); font-size: .79rem; }
 .site-head nav a:last-child { background: #08152699; border: 1px solid #e5f5ff52; border-radius: 2rem; padding: .52rem 1rem; }
@@ -115,7 +114,7 @@ html:has(dialog[open]) { overflow:hidden; }
   .site-head {gap:.45rem; padding-top:.8rem;}
   .site-head nav {gap:.15rem;}
   .site-head nav a,.site-head nav a:last-child {font-size:.73rem; padding:.48rem .55rem;}
-  .site-head .mono {display:none;}
+  .site-head .site-mark {display:none;}
   .site-head .brand {font-size:.95rem;}
   .chart .compare img { aspect-ratio: 300 / 430; }
   .tools button {font-size:.72rem;}
