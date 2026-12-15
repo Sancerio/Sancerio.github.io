@@ -28,30 +28,6 @@ for(const [id,idx,cx] of [['before',6,46],['after',9,40]]){
  const e=$(id);for(const src of [document.querySelector('#map img').src,data[idx].img]){const img=new Image;img.alt='';img.src=src;e.append(img)}
  e.insertAdjacentHTML('beforeend','<svg aria-hidden="true" viewBox="0 0 80 55.17"><circle cx="'+cx+'" cy="27.585" r="9.28" fill="none" stroke="white" stroke-width=".7"/><circle cx="40" cy="27.585" r="1.25" fill="#ffcf85" stroke="#101929" stroke-width=".5"/></svg>')
 }
-const patch=[[5,1],[4,2],[5,2],[6,2],[4,3],[5,3],[6,3],[7,3],[5,4],[6,4],[5,5]];
-const moved=d=>new Set(patch.map(([x,y])=>x+d+10*y));
-const later=moved(-2);later.add(54);
-function squares(el,first,last,show){
- let h='',diff=0;
- for(let n=0;n<70;n++){
-  const x=n%10*20,y=Math.floor(n/10)*20,a=first.has(n),b=last.has(n);
-  const color=a&&b?'#91edda':a?'#ffcf85':b?'#c8c1ff':'#1c3444';
-  h+='<rect x="'+(x+1)+'" y="'+(y+1)+'" width="18" height="18" rx="2" fill="'+color+'"/>';
-  if(a!==b)diff++;
-  if(show&&(a||b))h+='<text x="'+(x+10)+'" y="'+(y+14)+'" text-anchor="middle" font-size="13" font-weight="bold" fill="#071a24">'+(a&&b?'✓':a?'−':'+')+'</text>'
- }
- el.innerHTML=h;return diff
-}
-squares($('oldgrid'),moved(0),moved(0),false);squares($('newgrid'),later,later,false);
-function match(){
- const d=+$('shift').value,errors=squares($('mixgrid'),moved(d),later,true);
- const label=d===0?'No shift':Math.abs(d)+(Math.abs(d)===1?' square ':' squares ')+(d>0?'east':'west');
- $('wrong').textContent=errors+' / 70';$('move').textContent=label;
- $('shift').setAttribute('aria-valuetext',label+', '+errors+' different squares');
- $('hint').textContent=d===-2?'Best fit. All 11 original wet squares line up. The + is a new wet square.':errors+' squares disagree. Try moving the earlier pattern one square farther west.';
- $('solve').textContent=d===-2?'Reset':'Show best fit'
-}
-$('shift').oninput=match;$('solve').onclick=()=>{$('shift').value=+$('shift').value===-2?0:-2;match()};match();
 function upstream(){
  const m=+$('look').value*5,km=m*7/60,r=1.5+.08*m,x=120+10*km;
  $('footprint').setAttribute('cx',x);$('footprint').setAttribute('r',10*r);$('source-dot').setAttribute('cx',x);$('distance').setAttribute('d','M120 87H'+x);

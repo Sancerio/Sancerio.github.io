@@ -12,8 +12,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="64x64" href="../../assets/img/favicon.png?v=mint">
 <link rel="icon" type="image/svg+xml" sizes="any" href="../../assets/img/favicon.svg">
-<link rel="stylesheet" href="story.css?v=2">
-<script defer src="radar.js"></script>
+<link rel="stylesheet" href="story.css?v=3">
+<script defer src="radar.js?v=2"></script>
 <script defer src="forecast.js"></script></head>
 <body><nav><a href="../../"><b>S</b>Sancerio</a><a href="../../#writing">All writing ↗</a></nav>
 <main><article>
@@ -30,24 +30,40 @@
 <p>So I gave the Mac mini that runs <a href="https://sancerio.github.io/mugi-house/">Mugi’s House</a>, my home dashboard, a second job. Every ten minutes or so, it takes a look at the rain.</p>
 <p>A dry afternoon at home can still mean a wet court. So I started with two questions I could check against nearby rain gauges. How often did it rain near home when my dashboard said it would? And would I have had fifteen minutes to change my plans?</p>
 <p>For the pictures I’ll use Marina Bay, so you can follow along without getting directions to my house.</p>
-<h2>How fast is a patch of green?</h2>
-<p>Look at the white circle over the bay. At 1:40 pm on 4 December there’s a patch of rain just to the east. Is it coming our way?</p>
-<p>Singapore’s National Environment Agency (NEA) publishes the radar as a 480 by 480 picture. I give each colour a number, from zero for clear to one for the heaviest rain. Averaging little six-by-six squares gives me a much smaller 80 by 80 grid to work with.</p>
-<p>Now imagine I printed the 1:25 picture on tracing paper and laid it over the 1:40 picture. Which way would you slide the paper to get the rain to line up?</p>
-<section class="demo" id="matching" aria-labelledby="match-title">
-<div class="tag">Try it &nbsp; / &nbsp; Block matching</div><h3 id="match-title">Slide the earlier shower into place</h3>
-<div class="twins"><div><div class="label">15 minutes ago</div><svg class="tile" id="oldgrid" viewBox="0 0 200 140" role="img" aria-label="Older rain patch towards the right of the grid"></svg></div><div><div class="label">Now</div><svg class="tile" id="newgrid" viewBox="0 0 200 140" role="img" aria-label="The patch is now two squares west, with one extra wet square"></svg></div></div>
-<div class="overlaygrid"><svg class="tile" id="mixgrid" viewBox="0 0 200 140" aria-hidden="true"></svg><div><div class="key">Squares that disagree</div><output id="wrong" class="big" for="shift">–</output><div class="symbols"><span>✓ Both wet</span><span>− Earlier only</span><span>+ Now only</span></div></div></div>
-<div class="row"><output id="move" for="shift"></output><button id="solve">Show best fit</button></div>
-<input type="range" id="shift" min="-2" max="2" value="0" aria-label="Move the earlier grid west or east">
-<div class="row axis"><span>← 2 west</span><span>No shift</span><span>2 east →</span></div>
-<div id="hint" class="caption" aria-live="polite"></div>
-<div class="caption">Illustration with 70 squares. Here a square is either wet or dry. The two original pictures stay fixed while you move the older pattern in the comparison below them.</div></section>
-<p>That’s <em>block matching</em>. In the little puzzle, moving two squares to the left gives the closest fit. One new wet square still sticks out. No amount of sliding can explain rain that’s just appeared.</p>
-<p>The program tries north and south as well as east and west. Diagonals too. Instead of counting mismatched squares, it measures how different each pair is. A cell at 0.8 over one at 0.3 costs 0.5, whichever picture is on top.</p>
-<p>I pick the shift with the smallest average difference. Leaving the image alone is one of the options. If moving barely helps, or there’s too little rain to compare, the forecast leaves the shower in place.</p>
-<h2>Looking east to follow rain moving west</h2>
-<p>In the Marina Bay replay, the best fit between 1:25 and 1:40 pm was <strong>one grid square west</strong>. The local radar spans about 140 km from edge to edge. Divide that by 80 squares and each one is about 1.75 km wide. Travel that far in a quarter of an hour and you’re doing 7 km/h.</p>
+<h2>Is the rain coming this way?</h2>
+<p>Imagine I’m standing on court, looking east. Fifteen minutes ago there was a shower two streets away. Now it’s one street away. If it keeps coming at the same speed, how long have I got?</p>
+<figure class="demo" id="matching">
+<div class="tag">Illustration &nbsp; / &nbsp; One row of radar</div>
+<h3>Will the court be wet at 1:55?</h3>
+<div class="strip-key"><span><i class="court-dot"></i> Court</span><span><i class="wet-key"></i> Rain</span></div>
+<div class="strip-labels"><span>← West</span><span>East →</span></div>
+<div class="scan-line"><span>1:25 pm</span><div aria-hidden="true" class="rain-strip"><i></i><i></i><i></i><i><span class="court-dot"></span></i><i></i><i class="rain-cell"></i><i class="rain-cell"></i><i class="rain-cell"></i><i></i></div></div><div class="scan-line"><span>1:40 pm</span><div aria-hidden="true" class="rain-strip"><i></i><i></i><i></i><i><span class="court-dot"></span></i><i class="rain-cell"></i><i class="rain-cell"></i><i class="rain-cell"></i><i></i><i></i></div></div><div class="scan-line"><span>1:55 pm?</span><div aria-hidden="true" class="rain-strip guess-strip"><i></i><i></i><i></i><i class="rain-cell"><span class="court-dot"></span></i><i class="rain-cell"></i><i class="rain-cell"></i><i></i><i></i><i></i></div></div>
+<figcaption>The white circle stays put. The shower moves one square left in fifteen minutes. One more step at that speed would bring it to the court. The dashed squares show that prediction.</figcaption>
+</figure>
+<p>You can see the rain moving left at a glance. My Mac has a slightly harder job. It gets two pictures of rain. Nothing in the second picture says “I’m the same shower you saw fifteen minutes ago.”</p>
+<p>So I give it a much simpler job. Keep the latest picture still. Trace the outline of the rain in the older picture. Slide that outline around until it fits.</p>
+<figure class="demo" id="compare-shifts">
+<div class="tag">Same two scans &nbsp; / &nbsp; Block matching</div>
+<h3>Which move lines up the rain?</h3>
+<div class="strip-key"><span><i class="outline-key"></i> 1:25 outline</span><span><i class="wet-key"></i> 1:40 rain</span></div>
+<div class="match-attempt"><div class="row"><span>Leave it alone</span><strong>2 differ</strong></div><div aria-hidden="true" class="rain-strip"><i></i><i></i><i></i><i></i><i class="rain-cell"></i><i class="rain-cell"></i><i class="rain-cell"></i><i></i><i></i><span class="old-edge" style="left:55.555556%"></span></div></div>
+<div class="match-attempt"><div class="row"><span>Move one square west</span><strong>Perfect match</strong></div><div aria-hidden="true" class="rain-strip"><i></i><i></i><i></i><i></i><i class="rain-cell"></i><i class="rain-cell"></i><i class="rain-cell"></i><i></i><i></i><span class="old-edge" style="left:44.444444%"></span></div></div>
+<div class="match-attempt"><div class="row"><span>Move two squares west</span><strong>2 differ</strong></div><div aria-hidden="true" class="rain-strip"><i></i><i></i><i></i><i></i><i class="rain-cell"></i><i class="rain-cell"></i><i class="rain-cell"></i><i></i><i></i><span class="old-edge" style="left:33.333333%"></span></div></div>
+
+<figcaption>On the first attempt, one wet square sticks out on the left and one dry square sits inside the outline on the right. That’s two disagreements. Move the outline one square west and both disappear. Go one square further and you’ve overshot.</figcaption>
+</figure>
+<p>That’s <em>block matching</em>. We tried a few ways the shower might have moved and picked the one that left the fewest differences. The direction and distance of that move are our best guess at where the rain went.</p>
+<p>Real showers are messier. One side might fade while the other gets heavier. A perfect match is rare, so the program looks for the <em>least bad</em> one. If sliding the old picture barely helps, I leave the rain where it is.</p>
+<details id="match-maths"><summary>How does the Mac compare real radar images?</summary>
+<p>Singapore’s National Environment Agency (NEA) publishes a 480 × 480 radar image. I convert each colour to a rain intensity between zero and one, then average each six-by-six patch of pixels. That leaves an 80 × 80 grid.</p>
+<p>I compare a block of that grid around the target. For each square, I take the difference between the two intensities, ignoring the sign. A change from 0.3 to 0.8 counts as 0.5. So does a change from 0.8 to 0.3. Otherwise a shower fading in one spot could cancel out a shower growing in another.</p>
+<p>For the Marina Bay scans at 1:25 and 1:40 pm on 4 December, I averaged those differences over 2,025 squares per shift. Here are three of the moves the program tried. Smaller numbers mean a closer match.</p>
+<table class="shift-table"><thead><tr><th>Move the earlier scan</th><th>Mean difference</th></tr></thead>
+<tbody><tr><td>Leave it alone</td><td>0.03836</td></tr><tr><th scope="row">One square west</th><td>0.03467</td></tr><tr><td>Two squares west</td><td>0.03939</td></tr></tbody></table>
+<p>The search also tried north, south, east and diagonal moves. One square west was the best of the whole set. It reduced the mismatch by about 9.6% compared with leaving the picture still.</p></details>
+<h2>Why I look east when the rain moves west</h2>
+<p>In the <a href="#map">Marina Bay replay</a>, the best match really was <strong>one square west in fifteen minutes</strong>. The local radar image spans about 140 km. Divide that by 80 squares and each step is about 1.75 km. Four of those steps in an hour gives me <strong>7 km/h</strong>.</p>
+<p>Now I can ask the question the other way round. If the shower is travelling west, where is the rain that could reach the bay in fifteen minutes? It’s one square to the <em>east</em> in the latest picture.</p>
 <section class="demo" id="upstream" aria-labelledby="uphead"><div class="tag">Marina Bay &nbsp; / &nbsp; 13:40</div><h3 id="uphead">Where should I look for the next shower?</h3>
 <svg viewBox="0 0 340 155" class="track" role="img" aria-label="Rain moves west, so the forecast looks east. The sample circle grows with time.">
 <defs><marker id="west" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ffcf85"/></marker></defs>
@@ -63,7 +79,7 @@
 <input type="range" min="0" max="12" value="3" id="look" aria-label="Time ahead for the search circle">
 <div class="row axis"><span>Now</span><span>30 min</span><span>60 min</span></div>
 <div class="caption">The gold dot stays put. The green circle shows which part of the current image I’d inspect for rain that might reach the bay. Distances and radius use the same scale.</div></section>
-<p>So if I want to know what could be over the bay at 1:55, I look 1.75 km <em>east</em> in the 1:40 picture. At 2:10 I’d be looking 3.5 km east. I repeat this in five-minute steps for the next hour. Meteorologists call this kind of short-range forecasting <em>nowcasting</em>.</p>
+<p>For half an hour ahead, I look two squares east. For an hour, four. I repeat this in five-minute steps for the next hour. Meteorologists call this kind of short-range forecasting <em>nowcasting</em>.</p>
 <p>The further ahead I look, the more a small error in direction matters. So I give myself room to be wrong. I start with a circle 1.5 kilometres in radius and widen it by 80 metres for each minute ahead. At an hour it’s 6.3 kilometres. I count the fraction of that circle covered by rain. If 30 out of 100 pixels are wet, the coverage is 30%.</p>
 <figure class="demo" id="projection"><div class="tag">Marina Bay &nbsp; / &nbsp; 13:40 SGT</div><h3>What the radar expected next</h3>
 <div class="row"><strong class="big" id="coverage">69%</strong><span class="key" id="radius">13:55 · 2.7 km radius</span></div>
@@ -73,7 +89,7 @@
 <div class="case"><div><div class="crop" id="before"></div><b>13:40 · Projected</b><span>69% coverage at 13:55</span></div><div><div class="crop" id="after"></div><b>13:55 · Observed</b><span>20% coverage on radar</span></div></div>
 <figcaption>Same 2.7 km radius in both images. On the left the circle is upstream of Marina Bay, where the program looked for approaching rain. On the right it’s over the bay 15 minutes later. The gold dot marks the same spot in both images.</figcaption></figure>
 <p>At 1:40 I expected rain over 69% of the circle fifteen minutes later. At 1:55 I measured 20%. <strong>What happened to the rest of the rain?</strong></p>
-<p>Watch the patch change shape in the <a href="#map">replay</a>. Some of it fades before it gets to the bay. You can slide tracing paper all afternoon and you’ll never make a shower disappear.</p>
+<p>Watch the patch change shape in the <a href="#map">replay</a>. Some of it fades before it gets to the bay. Sliding the outline can tell me where a shower is going. It can’t tell me whether the shower will still be there when it arrives.</p>
 <h2>How I ended up with a percentage</h2>
 <p>A shower can also spring up over a clear patch. That’s why the dashboard has a second opinion, an hourly forecast from Open-Meteo. If I’m heading out at 2:45, the next hour takes in 15 minutes of one clock hour and 45 of the next. I give those two forecasts a quarter and three quarters of the weight.</p>
 <p>Then I take the highest radar bar and give it 70% of the vote. The hourly estimate gets 30%. I picked those numbers because I wanted nearby rain to count for more.</p>
