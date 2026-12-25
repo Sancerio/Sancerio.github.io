@@ -46,6 +46,28 @@ h1 em { color: #ffd697; font-style: normal; }
   border: 1px solid var(--line); border-radius: 16px;
 }
 .feature:hover img { border-color: var(--mint); }
+.feature { position: relative; }
+.feature > a { display: block; }
+.feature img { height: auto; }
+.room { position: absolute; inset: 0 0 auto; aspect-ratio: 16/9; border-radius: 16px; overflow: hidden; pointer-events: none; }
+.room video { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.room.playing video { opacity: 1; }
+.room p { position: absolute; top: 4%; right: 3%; display: flex; gap: .5rem; margin: 0; color: #fff; font-size: .75rem; font-weight: 600; line-height: 1; }
+.room p span { padding: .6rem .75rem; border: 1px solid #ffffff2e; border-radius: 10px; background: #26242bd9; }
+.room p b { margin-left: .25rem; }
+.room p span:first-child { border-color: #ffd59a88; }
+.room p span:first-child b { color: #ffc777; }
+.room button {
+  position: absolute; left: 33%; bottom: 44%; transform: translateX(-50%); pointer-events: auto; cursor: pointer;
+  display: flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 1rem 0 .8rem;
+  color: #fff4df; font: 800 .95rem/1 Manrope, system-ui, sans-serif; white-space: nowrap;
+  border: 1px solid #e4b36999; border-radius: 99px; background: linear-gradient(#2c221c, #181414);
+  box-shadow: 0 8px 24px #0007; transition: opacity .2s;
+}
+.room button svg { width: 20px; }
+.room button:hover { border-color: #ffd59a; }
+.room button:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
+.room.thrown button { opacity: 0; pointer-events: none; }
 .feature h3 { margin: 1rem 0 .35rem; font-size: 1.45rem; letter-spacing: -.03em; }
 .feature h3::after, .card::after, .posts a::after {
   content: "↗" / ""; color: var(--muted); font: 1.2rem/1.25 system-ui;

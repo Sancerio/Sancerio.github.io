@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="assets/home.css?v=star">
+  <link rel="stylesheet" href="assets/home.css?v=fetch">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon.png?v=star">
   <link rel="icon" type="image/svg+xml" sizes="any" href="assets/img/favicon.svg?v=star">
 </head>
@@ -47,13 +47,20 @@
 
       <h2 class="section-title" id="projects">Projects</h2>
       <div class="featured">
-        <a class="feature" href="mugi-house/">
-          <img src="assets/img/mugi-fetch.jpg" alt="Mugi smiling beside a tennis ball under the Play fetch invitation, with living room and bedroom controls above.">
+        <div class="feature">
+        <a href="mugi-house/">
+          <img src="assets/img/mugi-fetch.jpg?v=3d" width="1600" height="900" alt="Mugi the shiba sitting beside a tennis ball in a sunny 3D living room.">
           <div class="body">
             <h3>Mugi's House</h3>
             <p>My smart home dashboard, drawn as a cozy little room. The fan, lights and AC are real. The dog isn't.</p>
           </div>
         </a>
+        <div class="room" id="fetch">
+          <video src="assets/img/mugi-fetch.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+          <p aria-hidden="true"><span>Living Room <b>27°</b></span><span>Bedroom <b>25°</b></span></p>
+          <button type="button"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="#cfe04a"/><path d="M9 5.5Q19 21 9 36.5M33 5.5Q23 21 33 36.5" fill="none" stroke="#fff" stroke-width="3.4"/></svg>Play fetch?</button>
+        </div>
+        </div>
         <a class="feature" href="skyviewer-web/">
           <img src="assets/img/skyviewer.jpg?v=orion" alt="Explore the sky from anywhere. Orion above the hills at twilight.">
           <div class="body">
@@ -139,5 +146,22 @@
       <a class="top" href="#home">Back to top ↑</a> <a href="https://github.com/Sancerio">GitHub</a> <a href="https://x.com/elsancerio">X</a>
     </footer>
   </div>
+  <script>
+    // Throw the ball for Mugi. The clip starts and ends where the picture is.
+    (() => {
+      const room = document.getElementById('fetch');
+      const clip = room.querySelector('video'), ask = room.querySelector('button');
+      const rest = () => room.classList.remove('thrown', 'playing');
+      ask.addEventListener('pointerenter', () => { clip.preload = 'auto'; });
+      ask.addEventListener('click', () => {
+        room.classList.add('thrown');
+        clip.currentTime = 0;
+        clip.play().catch(rest);
+      });
+      clip.addEventListener('playing', () => room.classList.add('playing'));
+      clip.addEventListener('ended', rest);
+      clip.addEventListener('error', rest);
+    })();
+  </script>
 </body>
 </html>
