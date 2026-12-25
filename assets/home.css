@@ -29,7 +29,7 @@ nav { margin-left: auto; }
 nav a, .site-foot a { padding-block: .65rem; }
 .intro {
   padding: clamp(2rem, 5vw, 4rem) 0;
-  background: url(img/after-hours.svg) right center / 54% auto no-repeat;
+  background: url(img/after-hours.svg?v=stars) right center / 56% auto no-repeat;
 }
 h1 { font-size: clamp(3rem, 6vw, 5rem); line-height: .99; letter-spacing: -.065em; }
 h1 em { color: #ffd697; font-style: normal; }
@@ -98,7 +98,7 @@ time, .section, .meta { font-size: .88rem; }
 @media (max-width: 680px) {
   .social { display: none; }
   .site-head { padding: .6rem 0; }
-  .intro { background-size: 58%; background-position: right -8vw top 1rem; }
+  .intro { padding-bottom: 57vw; background-size: 100%; background-position: center bottom; }
   h1 { font-size: clamp(2rem, 8.6vw, 3.3rem); }
   .intro p { font-size: 1rem; max-width: 100%; margin-top: 1.6rem; }
   .featured { grid-template-columns: 1fr; gap: 2rem; }
