@@ -1,35 +1,35 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Is tennis still on? · Sancerio</title>
-<meta name="author" content="Sancerio"><meta name="description" content="A Singapore rain forecast built from public radar images, and what I learnt from nearly five weeks of forecasts checked against nearby rain gauges.">
+<meta name="author" content="Sancerio"><meta name="description" content="A Singapore rain forecast built from public radar images, and what thirteen real showers taught me about its percentage.">
 <link rel="canonical" href="https://sancerio.github.io/posts/rain-radar/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Is tennis still on?">
-<meta property="og:description" content="I built a rain forecast for my home dashboard in Singapore. Nearly five weeks of forecasts later, how much warning could I get before a shower?">
+<meta property="og:description" content="I built a rain forecast for my home dashboard in Singapore. Then thirteen real showers came, and a friend with no window would have beaten it.">
 <meta property="og:url" content="https://sancerio.github.io/posts/rain-radar/">
 <meta property="og:image" content="https://sancerio.github.io/posts/rain-radar/cover.png">
 <meta property="og:image:alt" content="Is tennis still on? Singapore rain radar with a circle over Marina Bay.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="64x64" href="../../assets/img/favicon.png?v=mint">
 <link rel="icon" type="image/svg+xml" sizes="any" href="../../assets/img/favicon.svg">
-<link rel="stylesheet" href="story.css?v=3">
+<link rel="stylesheet" href="story.css?v=4">
 <script defer src="radar.js?v=2"></script>
-<script defer src="forecast.js"></script></head>
+<script defer src="forecast.js?v=2"></script></head>
 <body><nav><a href="../../"><b>S</b>Sancerio</a><a href="../../#writing">All writing ↗</a></nav>
 <main><article>
-<header class="hero"><div><div class="tag">Singapore &nbsp; / &nbsp; 14 December 2026</div>
+<header class="hero"><div><div class="tag">Singapore &nbsp; / &nbsp; 14 December 2026 &nbsp; / &nbsp; Rewritten 25 December</div>
 <h1>Is tennis<br><em>still on?</em></h1>
-<p class="lead">I built a rain forecast for my home dashboard in Singapore. Then I checked nearly five weeks of forecasts to see how much warning I’d get before a shower.</p></div>
+<p class="lead">I built a rain forecast for my home dashboard in Singapore. Then thirteen real showers came, and a friend with no window would have beaten it.</p></div>
 <figure aria-label="Singapore radar replay"><div class="map" id="map"><img alt="" src="map.svg"><img id="rain" alt="Rain echoes over Singapore" src="radar/1340.png"><img alt="" src="labels.svg">
 <svg viewBox="0 0 480 480" aria-hidden="true"><defs><marker id="tip" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0 0L5 3L0 6Z" fill="#ffda9f"/></marker></defs><circle cx="197.13" cy="265.17" r="9.3" fill="#06132940" stroke="white" stroke-width="1.4"/><circle cx="197.13" cy="265.17" r="2" fill="white"/><path id="motion" class="dir" fill="none" stroke="#ffda9f" stroke-width="2" marker-end="url(#tip)"/></svg>
 <output id="clock" class="badge" for="scrub">13:40 SGT</output></div>
 <div class="row controls"><button id="play">▶ Play</button><span class="axis">13:10</span><input id="scrub" aria-label="Radar frame, Singapore time" type="range" min="0" max="11" value="6"><span class="axis">14:05</span></div>
 <figcaption>4 December 2026 · NEA radar, five minutes per frame. The white circle marks Marina Bay, a public example. Blue and green indicate lighter rain, yellow through pink heavier rain. <span id="direction"></span></figcaption></figure></header>
 <p>“Thundery showers over parts of Singapore in the afternoon” leaves me with one question. Is the tennis court in one of those parts?</p>
-<p>What I really want to know is whether our game’s going to get cancelled. If I’m already at the court when the rain starts, I’ve got a pretty good rain detector. It’s me. I’d much rather have a heads-up while I’m still at home, deciding whether to grab my racquet.</p>
-<p>So I gave the Mac mini that runs <a href="https://sancerio.github.io/mugi-house/">Mugi’s House</a>, my home dashboard, a second job. Every ten minutes or so, it takes a look at the rain.</p>
-<p>A dry afternoon at home can still mean a wet court. So I started with two questions I could check against nearby rain gauges. How often did it rain near home when my dashboard said it would? And would I have had fifteen minutes to change my plans?</p>
+<p>If I’m already at the court when the rain starts, I’ve got a pretty good rain detector. It’s me. I’d much rather have a heads-up while I’m still at home, deciding whether to grab my racquet.</p>
+<p>So I gave the Mac mini that runs <a href="https://sancerio.github.io/mugi-house/">Mugi’s House</a>, my home dashboard, a second job. Every ten minutes or so it looks at the rain radar and tells me the chance of rain at home in the next hour. It was quite good at seeing where the rain was going. It took a month and some real rain to find out that the percentage meant very little, and in the end two clues fixed most of it.</p>
 <p>For the pictures I’ll use Marina Bay, so you can follow along without getting directions to my house.</p>
+
 <h2>Is the rain coming this way?</h2>
 <p>Imagine I’m standing on court, looking east. Fifteen minutes ago there was a shower two streets away. Now it’s one street away. If it keeps coming at the same speed, how long have I got?</p>
 <figure class="demo" id="matching">
@@ -40,8 +40,8 @@
 <div class="scan-line"><span>1:25 pm</span><div aria-hidden="true" class="rain-strip"><i></i><i></i><i></i><i><span class="court-dot"></span></i><i></i><i class="rain-cell"></i><i class="rain-cell"></i><i class="rain-cell"></i><i></i></div></div><div class="scan-line"><span>1:40 pm</span><div aria-hidden="true" class="rain-strip"><i></i><i></i><i></i><i><span class="court-dot"></span></i><i class="rain-cell"></i><i class="rain-cell"></i><i class="rain-cell"></i><i></i><i></i></div></div><div class="scan-line"><span>1:55 pm?</span><div aria-hidden="true" class="rain-strip guess-strip"><i></i><i></i><i></i><i class="rain-cell"><span class="court-dot"></span></i><i class="rain-cell"></i><i class="rain-cell"></i><i></i><i></i><i></i></div></div>
 <figcaption>The white circle stays put. The shower moves one square left in fifteen minutes. One more step at that speed would bring it to the court. The dashed squares show that prediction.</figcaption>
 </figure>
-<p>You can see the rain moving left at a glance. My Mac has a slightly harder job. It gets two pictures of rain. Nothing in the second picture says “I’m the same shower you saw fifteen minutes ago.”</p>
-<p>So I give it a much simpler job. Keep the latest picture still. Trace the outline of the rain in the older picture. Slide that outline around until it fits.</p>
+<p>You can see the rain moving left at a glance. My Mac has a slightly harder job. It gets two pictures of rain, and nothing in the second one says “I’m the same shower you saw fifteen minutes ago.”</p>
+<p>So I give it a much simpler job. Keep the latest picture still, trace the outline of the rain in the older one, and slide that outline around until it fits.</p>
 <figure class="demo" id="compare-shifts">
 <div class="tag">Same two scans &nbsp; / &nbsp; Block matching</div>
 <h3>Which move lines up the rain?</h3>
@@ -52,8 +52,7 @@
 
 <figcaption>On the first attempt, one wet square sticks out on the left and one dry square sits inside the outline on the right. That’s two disagreements. Move the outline one square west and both disappear. Go one square further and you’ve overshot.</figcaption>
 </figure>
-<p>That’s <em>block matching</em>. We tried a few ways the shower might have moved and picked the one that left the fewest differences. The direction and distance of that move are our best guess at where the rain went.</p>
-<p>Real showers are messier. One side might fade while the other gets heavier. A perfect match is rare, so the program looks for the <em>least bad</em> one. If sliding the old picture barely helps, I leave the rain where it is.</p>
+<p>That’s called <em>block matching</em>. The move that leaves the fewest differences is our best guess at where the rain went. Real showers are messier, because one side might fade while the other gets heavier, so the program looks for the <em>least bad</em> match. If sliding the old picture barely helps, I leave the rain where it is.</p>
 <details id="match-maths"><summary>How does the Mac compare real radar images?</summary>
 <p>Singapore’s National Environment Agency (NEA) publishes a 480 × 480 radar image. I convert each colour to a rain intensity between zero and one, then average each six-by-six patch of pixels. That leaves an 80 × 80 grid.</p>
 <p>I compare a block of that grid around the target. For each square, I take the difference between the two intensities, ignoring the sign. A change from 0.3 to 0.8 counts as 0.5. So does a change from 0.8 to 0.3. Otherwise a shower fading in one spot could cancel out a shower growing in another.</p>
@@ -61,9 +60,10 @@
 <table class="shift-table"><thead><tr><th>Move the earlier scan</th><th>Mean difference</th></tr></thead>
 <tbody><tr><td>Leave it alone</td><td>0.03836</td></tr><tr><th scope="row">One square west</th><td>0.03467</td></tr><tr><td>Two squares west</td><td>0.03939</td></tr></tbody></table>
 <p>The search also tried north, south, east and diagonal moves. One square west was the best of the whole set. It reduced the mismatch by about 9.6% compared with leaving the picture still.</p></details>
+
 <h2>Why I look east when the rain moves west</h2>
-<p>In the <a href="#map">Marina Bay replay</a>, the best match really was <strong>one square west in fifteen minutes</strong>. The local radar image spans about 140 km. Divide that by 80 squares and each step is about 1.75 km. Four of those steps in an hour gives me <strong>7 km/h</strong>.</p>
-<p>Now I can ask the question the other way round. If the shower is travelling west, where is the rain that could reach the bay in fifteen minutes? It’s one square to the <em>east</em> in the latest picture.</p>
+<p>In the <a href="#map">Marina Bay replay</a> at the top, the best match was <strong>one square west in fifteen minutes</strong>. A square is about 1.75 km, so that shower was moving at about <strong>7 km/h</strong>.</p>
+<p>Now I can turn the question round. If the rain is travelling west, the rain that could reach the bay in fifteen minutes is one square to the <em>east</em> right now. For half an hour ahead I look two squares east, and for an hour, four.</p>
 <section class="demo" id="upstream" aria-labelledby="uphead"><div class="tag">Marina Bay &nbsp; / &nbsp; 13:40</div><h3 id="uphead">Where should I look for the next shower?</h3>
 <svg viewBox="0 0 340 155" class="track" role="img" aria-label="Rain moves west, so the forecast looks east. The sample circle grows with time.">
 <defs><marker id="west" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ffcf85"/></marker></defs>
@@ -79,67 +79,60 @@
 <input type="range" min="0" max="12" value="3" id="look" aria-label="Time ahead for the search circle">
 <div class="row axis"><span>Now</span><span>30 min</span><span>60 min</span></div>
 <div class="caption">The gold dot stays put. The green circle shows which part of the current image I’d inspect for rain that might reach the bay. Distances and radius use the same scale.</div></section>
-<p>For half an hour ahead, I look two squares east. For an hour, four. I repeat this in five-minute steps for the next hour. Meteorologists call this kind of short-range forecasting <em>nowcasting</em>.</p>
-<p>The further ahead I look, the more a small error in direction matters. So I give myself room to be wrong. I start with a circle 1.5 kilometres in radius and widen it by 80 metres for each minute ahead. At an hour it’s 6.3 kilometres. I count the fraction of that circle covered by rain. If 30 out of 100 pixels are wet, the coverage is 30%.</p>
+<p>The further ahead I look, the more a small mistake in direction matters, so I give myself room to be wrong. The circle starts at 1.5 kilometres and grows by 80 metres for every minute ahead. Then I count how much of it is wet. If 30 out of 100 pixels are rain, the coverage is 30%.</p>
 <figure class="demo" id="projection"><div class="tag">Marina Bay &nbsp; / &nbsp; 13:40 SGT</div><h3>What the radar expected next</h3>
 <div class="row"><strong class="big" id="coverage">69%</strong><span class="key" id="radius">13:55 · 2.7 km radius</span></div>
 <div id="plot" class="plot" aria-hidden="true"></div><div class="row axis"><span>Now</span><span>+30 min</span><span>+60 min</span></div>
 <input type="range" min="0" max="12" value="3" aria-label="Forecast minutes ahead" id="lead">
-<figcaption>Drag to change the forecast horizon. Each bar shows the predicted share of the circle covered by rain, using only the 13:25 and 13:40 images. The highest bar supplies the radar score. The comparison below stays fixed at 15 minutes.</figcaption>
+<figcaption>Drag to change the forecast horizon. Each bar shows the predicted share of the circle covered by rain, using only the 13:25 and 13:40 images. The highest bar supplies the radar score. The two maps below stay at 15 minutes.</figcaption>
 <div class="case"><div><div class="crop" id="before"></div><b>13:40 · Projected</b><span>69% coverage at 13:55</span></div><div><div class="crop" id="after"></div><b>13:55 · Observed</b><span>20% coverage on radar</span></div></div>
 <figcaption>Same 2.7 km radius in both images. On the left the circle is upstream of Marina Bay, where the program looked for approaching rain. On the right it’s over the bay 15 minutes later. The gold dot marks the same spot in both images.</figcaption></figure>
-<p>At 1:40 I expected rain over 69% of the circle fifteen minutes later. At 1:55 I measured 20%. <strong>What happened to the rest of the rain?</strong></p>
-<p>Watch the patch change shape in the <a href="#map">replay</a>. Some of it fades before it gets to the bay. Sliding the outline can tell me where a shower is going. It can’t tell me whether the shower will still be there when it arrives.</p>
+<p>At 1:40 I expected rain over 69% of the circle fifteen minutes later. At 1:55 I measured 20%. If you watch the patch in the <a href="#map">replay</a>, some of it fades before it gets to the bay. Sliding the outline tells me where a shower is going, and it can’t tell me whether the shower will still be there when it arrives.</p>
+
 <h2>How I ended up with a percentage</h2>
-<p>A shower can also spring up over a clear patch. That’s why the dashboard has a second opinion, an hourly forecast from Open-Meteo. If I’m heading out at 2:45, the next hour takes in 15 minutes of one clock hour and 45 of the next. I give those two forecasts a quarter and three quarters of the weight.</p>
-<p>Then I take the highest radar bar and give it 70% of the vote. The hourly estimate gets 30%. I picked those numbers because I wanted nearby rain to count for more.</p>
+<p>A shower can also spring up over a clear patch, so I wanted a second opinion. Open-Meteo is a weather service that gives a chance of rain for every hour. I took the highest radar bar and gave it 70% of the vote, and Open-Meteo got the other 30%.</p>
 <section class="demo" id="blend" aria-labelledby="blend-title"><div class="tag">Try it &nbsp; / &nbsp; Sample inputs</div><h3 id="blend-title">What goes into the number on screen?</h3>
 <div class="row"><label for="rad">Peak radar coverage</label><output for="rad" id="radvalue"></output></div><input type="range" id="rad" value="60">
 <div class="row"><label for="model">Hourly model estimate</label><output for="model" id="modelvalue"></output></div><input type="range" id="model" value="20">
 <div class="meter"><i id="part1"></i><i id="part2"></i></div>
 <div class="row"><div class="caption" id="parts"></div><output class="big" id="total" for="rad model"></output></div>
 <div class="caption">The whole bar is 100 percentage points. Move either slider to see how much it contributes. The dashboard rounds the sum to a whole percent.</div></section>
-<p>With radar at 60 and the model at 20, I get 42 points from radar and six from the model. It took very little code to put a percentage sign after 48. It took considerably more work to find out whether it belonged there.</p>
-<p>Imagine rain covering half a circle around you. It could be pouring on your side of the street. You could also be standing on the dry side. And I’d picked the wettest moment out of 13 snapshots. Why should that number tell me how often I’ll get wet?</p>
-<h2>The rain I missed while counting rain</h2>
-<p>I save each forecast in a small database on the Mac. At first I checked the forecast against whatever the dashboard happened to have seen on its next few refreshes. A five-minute shower can fall very neatly between two ten-minute checks.</p>
-<p>When I went back to NEA’s five-minute rainfall archive, I found <strong>84 forecast windows</strong> I’d marked dry that had actually seen rain.</p>
-<p>Now I look for twelve consecutive readings in the next hour. At each step, four gauges near home vote. A gauge one kilometre away gets four times the vote of one two kilometres away. If at least half the weight says wet, that reading counts as rain. Just one wet reading makes the hour wet. An incomplete hour gets left out.</p>
-<p>I checked that elaborate voting system against the nearest gauge alone, going back to September. They agreed every single time. Apparently I’d built a very complicated way to ask one neighbour if it was raining.</p>
-<p>From 10 November to 13 December, the dashboard averaged a <strong>19.35%</strong> chance of rain. The gauges recorded rain in <strong>7.78%</strong> of the windows. A single shower can show up in six forecasts made ten minutes apart, so these are repeated chances to see the same weather.</p>
-<p>What if I sorted the December forecasts into piles? In a pile labelled roughly 25%, I’d expect rain about one time in four. That agreement between the forecast and how often it comes true is called <em>calibration</em>.</p>
+<p>I picked 70 and 30 because I wanted nearby rain to count for more. That’s the whole reason. It took very little code to put a percentage sign after the result, and considerably more work to find out whether it belonged there.</p>
+
+<h2>When it says 25%, does it rain one time in four?</h2>
+<p>I save every forecast in a small database, so I could go back and check them against the rain gauges near home. Four gauges vote, and the closer ones count for more. Then I compared my elaborate voting system with just asking the nearest gauge, going back to September. They agreed every single time. Apparently I’d built a very complicated way to ask one neighbour if it was raining.</p>
+<p>With the answers in hand, I sorted the December forecasts into piles. In the pile labelled roughly 25%, I’d expect rain about one time in four.</p>
 <figure class="demo"><div class="tag">1–13 December &nbsp; / &nbsp; Singapore</div><h3>When the screen said 25%, how often did it rain?</h3>
 <div class="legend"><span class="gold">━ Average forecast</span><span class="mint">━ Observed rain</span></div>
 <div class="compare"><span>0–9%<br><small>2 of 938</small></span><div><i style="width:3.8443%"></i><i style="width:0.2132%"></i></div><span><span class="gold">3.8%</span><br><span class="mint">0.2%</span></span></div><div class="compare"><span>10–19%<br><small>13 of 263</small></span><div><i style="width:13.8099%"></i><i style="width:4.9430%"></i></div><span><span class="gold">13.8%</span><br><span class="mint">4.9%</span></span></div><div class="compare"><span>20–29%<br><small>15 of 282</small></span><div><i style="width:25.0638%"></i><i style="width:5.3191%"></i></div><span><span class="gold">25.1%</span><br><span class="mint">5.3%</span></span></div><div class="compare"><span>30–39%<br><small>14 of 102</small></span><div><i style="width:32.0196%"></i><i style="width:13.7255%"></i></div><span><span class="gold">32.0%</span><br><span class="mint">13.7%</span></span></div><div class="compare"><span>40–49%<br><small>10 of 29</small></span><div><i style="width:44.6897%"></i><i style="width:34.4828%"></i></div><span><span class="gold">44.7%</span><br><span class="mint">34.5%</span></span></div><div class="compare"><span>50–100%<br><small>61 of 85</small></span><div><i style="width:72.8118%"></i><i style="width:71.7647%"></i></div><span><span class="gold">72.8%</span><br><span class="mint">71.8%</span></span></div>
 <figcaption>Each row groups similar forecasts. Bar lengths use the same 0–100% scale. The last day is partial. Consecutive forecasts share much of the same hour.</figcaption></figure>
+<p>There were 282 forecasts in the 20–29% pile. If the number meant what it said, about 71 of them should have been followed by rain. I counted <strong>15</strong>, which is roughly one in twenty. When the dashboard said 50% or more it did rather well, so I couldn’t just cut everything in half.</p>
 
-<p>The row I keep coming back to is 20–29%. There were 282 forecasts in that band. Taken at face value, they added up to about 71 wet windows. I counted <strong>15</strong>. Roughly one in twenty, where I’d been saying one in four.</p>
-<p>At the high end, the dashboard did rather well. When it said 50% or more, the average forecast was 72.8% and it rained 71.8% of the time. Cutting every forecast in half would have spoiled one of the things that worked.</p>
-<h2 id="learning">What could the radar have told me instead?</h2>
-<p>Think back to the replay over Marina Bay. When I took the highest bar, I threw the rest of the picture away. A shower heading towards me and a shower falling apart a few streets away could leave me with the same number.</p>
-<p>I wanted to keep more of the picture. I also wanted a way to learn from all those afternoons when I’d been wrong.</p>
-<p>So I took the house out of the experiment for a while. I went through the November images and pretended I lived at each of 70 rain gauges around Singapore. At each stop I could cover up the next hour of readings, make a forecast, then lift my hand and see what happened.</p>
-<figure class="demo" id="training-row">
-<div class="tag">One practice forecast &nbsp; / &nbsp; Illustration</div>
-<h3>What could I see at 2 pm?</h3>
-<div class="practice"><div><b>1:45 pm</b><svg viewBox="0 0 130 74" role="img" aria-label="A shower east of the gauge"><use href="#cell-sky"/><use href="#cell-rain" x="86" y="18"/></svg>Earlier scan</div>
-<div><b>2:00 pm</b><svg viewBox="0 0 130 74" role="img" aria-label="The shower has moved closer to the gauge"><use href="#cell-sky"/><use href="#cell-rain" x="56" y="18"/><path d="M104 59H74l6 -5M74 59l6 5" fill="none" stroke="#ffcf85" stroke-width="2"/></svg>Current scan</div>
-<div><b>2:15 pm</b><svg viewBox="0 0 130 74" role="img" aria-label="Continuing west would take the shower to the gauge"><use href="#cell-sky"/><use href="#cell-rain" x="26" y="18" opacity=".65"/><use href="#cell-site"/></svg>Our guess</div></div>
-<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
-<pattern id="cell-lines" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#355667" stroke-width=".7"/></pattern>
-<g id="cell-site"><circle cx="40" cy="37" r="7" fill="#0b1625" stroke="#fff" stroke-width="2"/><circle cx="40" cy="37" r="3" fill="#ffcf85"/></g>
-<g id="cell-sky"><rect width="130" height="74" fill="#091927"/><rect width="130" height="74" fill="url(#cell-lines)"/><use href="#cell-site"/></g>
-<g id="cell-rain" fill="#8fecd9"><path d="M10 0H30V10H40V30H20V40H10V30H0V10H10Z"/><rect x="10" y="10" width="20" height="10" fill="#359da5"/></g>
-</defs></svg>
-<figcaption>The dot is one rain gauge. Only the first two pictures are observations. The third is where the shower would be if it kept moving west.</figcaption>
-<div class="rule"></div><div class="row"><b>What the gauge recorded</b><span class="key">Next hour</span></div>
-<div class="ticks" role="img" aria-label="Four dry readings, then rain from 2:25 through 2:45, then three dry readings."><i></i><i></i><i></i><i></i><i class="wet"></i><i class="wet"></i><i class="wet"></i><i class="wet"></i><i class="wet"></i><i></i><i></i><i></i></div>
-<div class="ticktimes"><span>2:05</span><span style="grid-column:5/7">2:25</span><span>3:00</span></div>
-<figcaption>Each square is five minutes. The first green square is at 2:25, ten minutes later than my guess. Keep that time in mind. It’ll matter when I’m heading out to play.</figcaption>
-</figure>
-<p>That’s the recipe for one training example. On the left, what I knew at two. On the right, the answer I had to wait until three to fill in. A dry hour got a 0. A wet hour got a 1.</p>
-<h2>How does a pile of yeses and nos become a percentage?</h2>
-<p>Suppose I kept just one clue. Was there rain within two kilometres of the gauge? Here are twenty made-up afternoons to make the arithmetic easy.</p>
+<h2>What if I’d just said 7% every time?</h2>
+<p>I wrote the first version of this post on 14 December and ended it by asking for a good downpour to test the forecast, preferably after tennis. Singapore sent thirteen showers in the next eleven days.</p>
+<p>To see how the dashboard did, I needed a way to score it. If I say 20% and it stays dry, I’m 0.2 away from the truth. If it rains, I’m 0.8 away. Squaring that gap makes a confident mistake much more expensive than a cautious one.</p>
+<section class="demo" id="score" aria-labelledby="score-title"><div class="tag">Try it &nbsp; / &nbsp; Brier score</div><h3 id="score-title">What does a wrong forecast cost?</h3>
+<div class="row"><label for="guess">Forecast chance of rain</label><output for="guess" id="guessvalue"></output></div><input id="guess" type="range" value="20">
+<div class="expenses"><div>It stays dry<strong id="drycost"></strong><div class="meter"><i id="drybar"></i></div><small id="drymath"></small></div><div>It rains<strong id="wetcost"></strong><div class="meter"><i id="wetbar"></i></div><small id="wetmath"></small></div></div>
+<div class="caption">Lower is better. Only the outcome that happened counts. At 50% both cost the same.</div></section>
+<p>The average of those penalties is called the <em>Brier score</em>. A score on its own doesn’t mean much, though, so I needed somebody to compare with. Imagine a friend who has no radar and no window. Whenever you ask about rain they say 7%, because that’s how often it had rained near home in the weeks before.</p>
+<figure class="demo" id="friend"><div class="tag">15–25 December &nbsp; / &nbsp; Real rain</div><h3>Who had the smaller penalty?</h3>
+<div class="penalty"><span>My dashboard</span><div class="meter"><i style="width:85%;background:var(--b)"></i></div><b>0.102</b>
+<span>The friend who always says 7%</span><div class="meter"><i style="width:56.7%"></i></div><b>0.068</b></div>
+<figcaption>Average penalty over 1,377 forecasts, about ten minutes apart. Shorter is better.</figcaption></figure>
+<p>My dashboard has a radar feed, a weather model and a Mac to run them on, and it lost to someone who never looks outside. On average it had been telling me there was a <strong>28%</strong> chance of rain, and it rained <strong>7%</strong> of the time.</p>
+
+<h2>What was it so sure about?</h2>
+<p>Part of the trouble was Open-Meteo’s vote. Its hourly bars look scary at this time of year. On 44 of the last 45 days at least one daytime hour said 70% or more. So I picked out the scariest hours, the ones marked 90% or higher, and checked the gauges. It rained near home in <strong>19%</strong> of them.</p>
+<p>Was Open-Meteo wrong? I went and read what its percentage means. It runs 30 simulations, each a little different, and counts how many of them put more than a trace of rain in a box about 27 kilometres wide.</p>
+<figure class="demo" id="box"><div class="tag">Illustration &nbsp; / &nbsp; To scale</div><h3>How big is 27 kilometres?</h3>
+<div class="map"><img alt="" src="map.svg"><svg viewBox="0 0 480 480" role="img" aria-label="Singapore with a 27 kilometre square over it. A small shower sits in one corner of the square and a court in the opposite corner."><rect x="150.7" y="194.4" width="92.6" height="92.6" fill="#ffcf851c" stroke="#ffcf85" stroke-width="1.8" stroke-dasharray="5 4"/><g fill="#91edda"><circle cx="164" cy="209" r="5.5"/><circle cx="171" cy="206" r="6.5"/><circle cx="173" cy="213" r="5"/></g><circle cx="230" cy="263" r="4.6" fill="#071624" stroke="#fff" stroke-width="1.8"/></svg></div>
+<div class="strip-key"><span><i class="wet-key"></i> A small shower</span><span><i class="court-dot"></i> A court</span></div>
+<figcaption>One box covers more than half the length of Singapore. The shower in the corner counts as rain for the whole box, including the dry court. I drew the box where it’s easy to see, so it isn’t one of Open-Meteo’s real squares.</figcaption></figure>
+<p>When it says 100%, it means it’ll almost surely drizzle somewhere in that box, and on a December afternoon that’s a very safe bet. It just doesn’t tell me much about one tennis court. I’d started all this because “parts of Singapore” left me wondering which parts, and I’d managed to build the same forecast again with a percentage sign on it.</p>
+
+<h2>Where should the percentage come from?</h2>
+<p>If I can’t trust the percentage, I can count instead. Suppose I had just one clue, whether there’s rain nearby. Here are twenty made-up afternoons.</p>
 <figure class="demo" id="fit-example">
 <div class="tag">A small example &nbsp; / &nbsp; Invented data</div>
 <h3>Which ten afternoons look like today?</h3>
@@ -154,90 +147,60 @@
 <div class="row"><button id="fit-btn">Find the best fit</button><button id="reset-fit">Reset</button></div>
 <figcaption id="fit-note" aria-live="polite">At zero both groups get the same forecast. Move the slider to separate them.</figcaption>
 </figure>
-<p>With the clue hidden, I get ten wet afternoons out of twenty. I’d have to say 50% every time. With the clue in view, I can say 20% on a clear afternoon and 80% when rain is nearby.</p>
-<p>Why stop there? Try sliding all the way to the right. The model becomes very sure of itself. Look back at the two green dots on the first row. Those are the afternoons when I’d be halfway to the court with almost no warning.</p>
-<p>This is how I think about <em>logistic regression</em>. Each clue has a weight, just like the slider. Training searches for weights that give the outcomes we actually saw the best chance of happening. Give a wet afternoon a 1% chance and the fit takes a big hit. The same goes for a dry afternoon when I said 99%.</p>
-<p>The little example has one slider. My real forecast has 29 measurements, called <em>features</em>, and learns their weights together. That matters because the same shower shows up in several measurements. A patch of rain within two kilometres will also be inside the six-kilometre circle.</p>
-<details><summary>Why the slider stops at 80% for the best fit</summary>
-<p>For ten afternoons with rain on eight, a forecast of <em>p</em> assigns the observed sequence a likelihood of <em>p</em>⁸ × (1 − <em>p</em>)². That product peaks at 0.8. The other group peaks at 0.2. The example codes the two groups as −½ and +½ and uses a zero starting score because the groups are balanced. Their fitted weight is about 2.77.</p>
-<p>With real data I minimise the negative log of the likelihood. Taking logs turns a long product into a sum. I also use an L2 penalty, an extra cost for large weights, to discourage extreme bets based on a few examples. The simple slider leaves that penalty out. The score I use to compare forecasts in December comes later.</p></details>
-<h2 id="regression">Back to Marina Bay at 1:40 pm</h2>
-<p>Here’s what I mean by a measurement. In that scan, rain covered about 62% of the area within six kilometres of the bay. I take the square root of the fraction, which gives small patches more room on the scale. The model learned a weight of about 1.59 for that clue.</p>
-<div class="copy sum-example" role="group" aria-label="One of the model’s 29 calculations">
-<div><small>Radar reading</small><b>√0.615 ≈ 0.785</b></div><span>×</span><div><small>Weight</small><b>1.592</b></div><span>=</span><div><small>Score added</small><b>+1.25</b></div>
-</div>
-<p>That 1.25 is a contribution to a score. A score can be negative or run past 100. So how do I get a percentage out of it? The program adds all 29 contributions to a starting value it learned in November. At 1:40 pm the total was <strong>+0.98</strong>.</p>
-<p>How do you turn a score that can go below zero into a probability? That’s the “logistic” part. Start at +0.98 on the bottom axis, go up to the curve and then left to read the percentage. A score of zero lands exactly halfway up. Positive scores take you towards 100%, negative ones towards zero. Even a very large score stays inside those bounds.</p>
-<section class="demo" id="model-replay" aria-labelledby="replay-title">
-<div class="tag">Real radar &nbsp; / &nbsp; Experimental model</div>
-<h3 id="replay-title">Watch the forecast change over 15 minutes</h3>
-<div class="replay-tabs" role="group" aria-label="Radar time in Singapore">
-<button data-frame="0" aria-pressed="true">13:40</button><button data-frame="1" aria-pressed="false">13:45</button><button data-frame="2" aria-pressed="false">13:50</button><button data-frame="3" aria-pressed="false">13:55</button></div>
-<div class="evidence-line">
-<div class="bay-inset"><img src="map.svg" alt=""><img id="bay-frame" src="radar/1340.png" alt=""><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="20.6" fill="none" stroke="white" stroke-width=".7"/><circle cx="50" cy="50" r="1.4" fill="#ffcf85" stroke="#111b24" stroke-width=".6"/></svg></div>
-<div class="contributions"><div class="term"><span>Starting score</span><b>−5.04</b></div><div class="term"><span>Rain nearby</span><b id="local-term"></b></div><div class="term"><span>Time of day</span><b id="time-term"></b></div><div class="term"><span>Change &amp; motion</span><b id="motion-term"></b></div><div class="term"><span>Projected path</span><b id="path-term"></b></div><div class="term total-term"><span>Total score</span><b id="sum-term"></b></div></div>
-</div>
-<div class="caption" id="bay-reading"></div>
-<svg id="curve" viewBox="0 0 350 168" role="img" aria-label="Logistic curve mapping the total score to a probability">
+<p>With the clue hidden I’d have to say 50% every time. With it, I can say 20% on a clear afternoon and 80% when there’s rain about. Try sliding all the way to the right as well. The forecast gets very sure of itself, and then the two green dots in the clear row are the afternoons when I’m halfway to the court with no warning.</p>
+<p>This is <em>logistic regression</em>. Every clue gets a weight, like the slider, and the program looks for the weights that make what really happened as likely as possible.</p>
+<details><summary>Why the best fit stops at 80%</summary>
+<p>It rained on eight of those ten afternoons. If I say <em>p</em> every time, the chance of seeing exactly those ten outcomes is <em>p</em>⁸ × (1 − <em>p</em>)², and that’s highest at 0.8. The other group peaks at 0.2. Push the slider further and the two exceptions in each group start to cost more than the other eight gain.</p>
+<p>With real data the program takes the logarithm, so the long product becomes a sum it can work with.</p></details>
+
+<h2 id="regression">How many clues do I need?</h2>
+<p>I got carried away the first time. My model had 29 of them, with rain at three distances, how fast it was moving, how it was changing and the time of day. This time I went the other way and asked how few I could get away with, and the answer was two. How much rain does the radar expect over us in the next hour? And is it raining right now?</p>
+<section class="demo" id="rule" aria-labelledby="rule-title"><div class="tag">Try it &nbsp; / &nbsp; The rule on my dashboard</div><h3 id="rule-title">Two clues in, one chance out</h3>
+<div class="row"><label for="rule-radar">Radar expects</label><output for="rule-radar" id="rule-radar-value">50%</output></div><input type="range" id="rule-radar" min="0" max="100" value="50">
+<div class="row"><label for="rule-model">Open-Meteo says</label><output for="rule-model" id="rule-model-value">80%</output></div><input type="range" id="rule-model" min="0" max="100" value="80">
+<label class="tick"><input type="checkbox" id="rule-wet"> It’s raining at home right now</label>
+<div class="learn-predictions"><div>Old dashboard<strong class="gold" id="rule-old">59%</strong></div><div>New dashboard<strong id="rule-new">26%</strong></div></div>
+<svg id="curve" viewBox="0 0 350 168" role="img" aria-label="Curve that turns a score into a chance of rain">
 <g stroke="#345160" fill="none"><path d="M41 13H336M41 75H336M41 137H336"/><path d="M188.5 13V137" stroke-dasharray="3 4"/></g>
 <g fill="#b5c6d4" font-size="11" text-anchor="end"><text x="35" y="17">100%</text><text x="35" y="79">50%</text><text x="35" y="141">0%</text></g>
 <g fill="#b5c6d4" font-size="11" text-anchor="middle"><text x="41" y="155">−4</text><text x="114.75" y="155">−2</text><text x="188.5" y="155">0</text><text x="262.25" y="155">+2</text><text x="336" y="155">+4</text></g>
-<path id="s-curve" fill="none" stroke="#91edda" stroke-width="2.2"/><path id="guides" fill="none" stroke="#ffcf85" stroke-width="1.5" stroke-dasharray="4 3"/><circle id="prediction-point" r="5" fill="#ffcf85" stroke="#102631" stroke-width="1.5"/>
-</svg>
-<div class="row outcome-line" aria-live="polite"><div><span class="key">Total score</span><strong id="curve-score"></strong></div><span aria-hidden="true">→</span><div><span class="key">Rain in next hour</span><strong id="curve-prob"></strong></div></div>
-<div class="caption">Select a time to run the same November weights on a different scan. The white circle has a 6 km radius. The four groups above add up all 29 measurements. Totals use unrounded values.</div>
-<details class="terms"><summary>See the 29 multiplications</summary>
-<div class="caption">Each row shows the input the model used, its fixed weight and their product. Coverage uses square roots. Some weights are negative because each clue is fitted alongside the others.</div>
-<table><thead><tr><th>Measurement</th><th>Input</th><th>Weight</th><th>Added</th></tr></thead><tbody id="term-rows"></tbody></table>
-<div class="caption">The time inputs put the hour on a circle so midnight sits next to 11:59 pm. “Path” samples projected rain at the times shown. A score <em>s</em> becomes a probability through 1 ÷ (1 + e<sup>−s</sup>).</div></details>
-</section>
-<p>At 1:40 pm the model gave rain in the next hour a <strong>73% chance</strong>. Select 1:55. The rain near the bay had thinned out, and much less rain lay along the projected path. With exactly the same weights the estimate fell to <strong>20%</strong>.</p>
-<p>There’s a lovely trap in that last number. Earlier we saw that rain covered 20% of a small circle at 1:55. Here the program gave a 20% chance of rain at a point over the <em>following hour</em>. The two numbers just happen to match when rounded. One describes a patch of the map. The other is a bet about the next hour.</p>
-<h2>Would I trust it with my tennis game?</h2>
-<p>The replay shows how the model makes a prediction. To find out whether it helped, I went back to the rain gauges near home. I kept the November weights fixed, ran the model on December images and compared it with what my dashboard had actually said at the time.</p>
-<p>I needed a way to score those probabilities. If I say 20% and the hour stays dry, I’m 0.2 away from the answer, zero. If it rains, I’m 0.8 away from the answer, one. Squaring that gap makes a confident mistake much more expensive.</p>
-<section class="demo" id="score" aria-labelledby="score-title"><div class="tag">Try it &nbsp; / &nbsp; Brier score</div><h3 id="score-title">What does a wrong forecast cost?</h3>
-<div class="row"><label for="guess">Forecast chance of rain</label><output for="guess" id="guessvalue"></output></div><input id="guess" type="range" value="20">
-<div class="expenses"><div>It stays dry<strong id="drycost"></strong><div class="meter"><i id="drybar"></i></div><small id="drymath"></small></div><div>It rains<strong id="wetcost"></strong><div class="meter"><i id="wetbar"></i></div><small id="wetmath"></small></div></div>
-<div class="caption">Lower is better. Only the outcome that happened goes into the average. Try moving the slider to 50%, where both outcomes cost the same.</div></section>
-<p>The average of those squared gaps is the <em>Brier score</em>. I kept the December forecasts with radar images exactly 15 minutes apart. The score fell from 0.04686 to 0.03510, a 25.1% improvement. I was quite pleased with that until I split the results into two piles again.</p>
-<figure class="demo" id="dry-wet"><div class="tag">December replay &nbsp; / &nbsp; Same forecasts</div><h3>Which hours got better?</h3>
-<div class="split-scores"><b>Dry hours<small>1,551 windows</small></b><span>0.029 <i>→</i> 0.011</span><strong class="mint">Better</strong>
-<b>Wet hours<small>112 windows</small></b><span>0.295 <i>→</i> 0.364</span><strong class="gold">Worse</strong></div>
-<figcaption>Average squared error, from the dashboard to the experimental model. Lower is better. There were nearly fourteen dry hours for each wet one.</figcaption></figure>
-<p>And there’s my problem. The dry hours outvoted the wet ones. I’d improved the average by getting better at the afternoons when I could have left the house without checking my phone.</p>
-<h2 id="warning">What if I’m already late?</h2>
-<p>Remember the <a href="#training-row">shower that started at 2:25</a>? Suppose the dashboard first warns me at 2:20. It’s absolutely right. I’m already in the lift with my racquet.</p>
-<p>So I trained a second logistic regression. I kept the same radar measurements. I changed what earned a 1. Could I get at least fifteen minutes’ notice of a new shower?</p>
+<path id="s-curve" fill="none" stroke="#91edda" stroke-width="2.2"/><path id="guides" fill="none" stroke="#ffcf85" stroke-width="1.5" stroke-dasharray="4 3"/><circle id="prediction-point" r="5" fill="#ffcf85" stroke="#102631" stroke-width="1.5"/></svg>
+<div class="term"><span>Starting score</span><b>−1.03</b></div><div class="term"><span id="radar-sum">Radar, 0.67 × 0.00</span><b id="radar-term">+0.00</b></div><div class="term"><span>Raining now</span><b id="wet-term">+0.00</b></div><div class="term total-term"><span>Score</span><b id="rule-score">−1.03</b></div>
+<div class="caption">The curve turns the score into a chance. A score of zero is 50%. Move Open-Meteo’s slider and only the old number changes.</div></section>
+<p>Set the radar to 0 and Open-Meteo to 100. The old dashboard said 30%, and the new one says 2%.</p>
+<details><summary>Where does the radar’s number in the score come from?</summary>
+<p>A percentage can’t go below 0 or above 100, which makes it awkward to add things to. So I turn it into <em>log-odds</em> first. At 50% rain and no rain are equally likely, and the log-odds are 0. At 80% rain is four times as likely, and ln(4) is about 1.39. Below 50% it goes negative.</p>
+<p>The program learned the three numbers, −1.03, 0.67 and 1.84, from what the gauges recorded after 6,152 forecasts between 10 November and 25 December. A weight of 0.67 is less than one, so it’s pulling the radar’s claims back towards the middle. I also treat the radar’s 0% as 1% and its 100% as 99%, because it’s never quite that certain.</p></details>
+<p>I did try giving Open-Meteo its vote back. I also tried the time of day, my 29 measurements, seven other weather models and a month of satellite pictures of the clouds. None of them made a difference I’d trust, so for the next hour Open-Meteo doesn’t get a say any more.</p>
+<p>To test the rule fairly, I fitted it only on rain up to 14 December and tried it on the eleven days after. The penalty fell from 0.102 to <strong>0.053</strong>, about half, and it finally beats the friend with no window.</p>
+
+<h2 id="warning">Does it warn me any sooner?</h2>
+<p>A forecast can be right and still be no use to me. Suppose a shower starts at 2:25 and the dashboard first warns me at 2:20. I’m already in the lift with my racquet.</p>
 <figure class="demo" id="timing"><div class="tag">One shower &nbsp; / &nbsp; Two questions</div><h3>Rain starts at 2:25 pm</h3>
 <div class="clock-grid"><span>Forecast at</span><b>2:00</b><b>2:20</b><b>2:30</b>
 <span>Any rain in the next hour?</span><strong>Yes</strong><strong>Yes</strong><strong>Yes</strong>
 <span>A new shower with 15 minutes’ notice?</span><strong>Yes</strong><b>Too late</b><b>Already wet</b></div>
 <figcaption>Imagine an hour of dry weather, then rain from 2:25 until 2:45. Each column is a different time you could have looked at the forecast. Only the first would have given me time to change my plans.</figcaption></figure>
-<p>To count as new, the shower had to follow an hour of dry readings. The first wet reading had to be 15 to 60 minutes ahead. I replayed December, letting each system warn me only while the gauge was dry and at most once an hour. I counted a false alarm if the next hour stayed dry.</p>
-<figure class="demo"><div class="tag">Simulation &nbsp; / &nbsp; 10 shower starts</div><h3>How many showers came with enough warning?</h3>
-<div class="label">Dashboard rule</div><div class="row"><span class="big">2 of 10</span><span class="gold">9 false alarms</span></div>
-<hr style="border:0;border-top:1px solid #ffffff25;margin:16px 0">
-<div class="label">New shower model</div><div class="row"><span class="big">5 of 10</span><span class="gold">3 false alarms</span></div>
-<figcaption>Simulated warnings while the gauge was dry, at most once an hour. A false alarm means the next hour stayed dry. No messages went out.</figcaption></figure>
-<p>The five useful warnings came 22 to 30 minutes before the first wet reading. All five came from just three dates. When I tried older radar images, the advantage disappeared.</p>
-<p>I wondered if I was simply checking too slowly. In a separate replay, checking every five minutes instead of ten still missed the same five showers. For four of them, the model never even got to 9% while there was still time to act.</p>
-<h2>What I’m willing to put on the screen</h2>
-<p>I wanted a countdown. In 54 December windows that began after a dry hour and ended up seeing rain, the original radar method gave an arrival time in just two. Only one was within ten minutes of the first wet reading.</p>
-<p>So the dashboard now shows a broad heads-up, the next hour’s estimate and a radar loop I can scrub through myself. It tells me when local rain is unconfirmed. The experimental models are still offline.</p>
-<p>I’ve since tried recording predictions before the observations came in. On 14 December the new estimate was ready in time for 34 of 40 daytime forecasts. For the other six I fell back to the dashboard forecast. The average fell from 24.5% to 9.0%.</p>
-<p>It stayed dry for all 40.</p>
-<p>So, is tennis still on? If the rain looks close I’ll check with someone at the court before I set off. The next two columns I want in my spreadsheet are “Did it rain at the court?” and “Did we play?”</p>
-<p>In the meantime, I could really use a good downpour to test the forecast.</p>
-<p>Preferably after tennis.</p>
+<p>So I’d also trained a second model with a different question. Is a new shower coming, with at least fifteen minutes to spare? On old radar pictures from early December it did so well that I wrote about it here, with some pride. Then I ran it next to the dashboard on real rain, with each one writing down its guess before anyone knew the answer.</p>
+<figure class="demo" id="showers"><div class="tag">Fifteen minutes’ notice</div><h3>How many showers did they catch?</h3>
+<div class="clock-grid three"><span></span><b>Old pictures</b><b>Real rain</b>
+<span>Dashboard</span><b>2 of 10</b><strong>8 of 13</strong>
+<span>New shower model</span><strong>5 of 10</strong><b>4 of 13</b></div>
+<figcaption>Old pictures are a replay of 1–13 December. Real rain is 15–25 December.</figcaption></figure>
+<p>Ten showers were never enough to pick a winner, and I’d picked my favourite after I’d already seen the score. I wouldn’t call it a win for the dashboard either. To catch those eight showers it raised 44 false alarms, about four a day. If I’d listened to every one of them, I’d have given up tennis.</p>
+<p>The new rule doesn’t help here. It would have given me fifteen minutes’ notice of the same showers as the old one, with about as many false alarms. What I’ve gained is a percentage I can believe a little more.</p>
+
+<h2>So, is tennis still on?</h2>
+<p>I say a little, because it’s still too confident in the middle. On those eleven days, when the new rule said about 40%, it rained one time in six.</p>
+<p>The radar can still fool it too. On Christmas Day, from 1:54 to 2:14 pm, the radar was at least 95% sure of rain at home, and the gauges near us stayed dry. The real shower came at 4:20. The dashboard called that one at 4:06, which left fourteen minutes to close the windows, or to not leave for the court.</p>
+<p>So if the dashboard says 89%, I’ll stay home. If it says 26%, I’ll bring my racquet and a towel.</p>
 <details><summary>How I checked the numbers</summary>
-<p>All times are Singapore time. The replay above uses a public point in Marina Bay, assumes each scan is available at its timestamp and shows radar coverage only. I used the same image decoder and motion calculation as the dashboard. The home evaluation is separate. No home pin or household logs are included here.</p>
-<p>For each next-hour outcome, four gauges within 6 km vote by inverse squared distance, with a minimum distance of 0.5 km. A wet vote of at least half counts. I use the next 12 five-minute endpoints. The first can include a few minutes before issue. A gauge is a proxy for what happened at the house.</p>
-<p>The dashboard’s original hourly estimate treats the rain timestamp as the start of its hour. Open-Meteo labels the end. I found that one-hour offset while checking the data. The results here use the forecasts as issued.</p>
-<p>The new replay around Marina Bay uses the frozen November model with each frame treated as available at its timestamp. It predicts rain at a point, independently of Open-Meteo. I used 12 local radar features, two time features, six change and motion features and nine projected path features. The score contributions are in log odds. For example, a score of +0.98 corresponds to odds of about 2.66 to 1, or 2.66 ÷ 3.66 ≈ 73%. No gauge outcome for the bay is claimed.</p>
-<p>The Brier score is the mean squared distance between a probability and an outcome of 0 or 1. It moved from 0.04686 to 0.03510 in the matched replay. I inspected December during development, so this is exploratory. Overlapping windows can count the same shower several times.</p>
-<p>The warning simulation compares a 50% threshold for any rain with 28% for a new start 15–60 minutes ahead. One additional experimental warning was followed by rain that didn’t qualify as a new start. A separate schedule test used fixed five- and ten-minute intervals. No new model or automatic warning has been deployed.</p>
-<p>The replay’s block matcher estimates one shared movement across a square extending roughly 40 km each way from the target. It keeps the zero shift unless its error exceeds the best error by more than 5% of that best error. The experimental model estimates local motion separately using overlap in smaller neighbourhoods. The dashboard still uses the original 70/30 blend.</p></details>
+<p>All times are Singapore time. I first published this on 14 December and rewrote it on 25 December, after the real rain and the new rule. The replays use a public point in Marina Bay and treat each scan as available at its timestamp. No home location is included here.</p>
+<p>For each forecast I look at the next twelve five-minute gauge readings. Four gauges within 6 km vote by inverse squared distance, with a minimum distance of 0.5 km, and at least half the weight has to say wet. One wet reading makes the hour wet, and an incomplete hour is left out. A gauge is a stand-in for what happened at the house.</p>
+<p>The eleven days run from 15 December to 4:15 pm on 25 December. Forecasts ten minutes apart often see the same shower, so thirteen showers is a small sample. The friend’s 7% is the share of wet hours from 10 November to 14 December.</p>
+<p>The rule I tested only saw rain up to 14 December. The one on my dashboard, and in the sliders above, has since been refitted on everything up to 25 December. On two earlier stretches the same method cut the penalty by 35% and 17%, so “about half” is the best of three.</p>
+<p>A new shower is the first rain after a dry hour. The dashboard warns at 50% and the shower model at 28%. The shower model had a forecast ready in time for 86% of the checks, which cost it some chances. The 1–13 December replay was exploratory, because I’d looked at those days while building the model.</p>
+<p>The replay’s block matcher estimates one shared movement across a square extending roughly 40 km each way from the target. It keeps the picture still unless its error exceeds the best error by more than 5% of that best error.</p></details>
 <div class="copy note">Radar and rainfall data from the National Environment Agency via <a href="https://data.gov.sg/datasets/d_418e9ac3414fd927b7405631e0a7bc82/view">Weather Radar Images</a> and <a href="https://data.gov.sg/datasets/d_6580738cdd7db79374ed3152159fbd69/view">Rainfall</a> on data.gov.sg, under the <a href="https://data.gov.sg/open-data-licence">Singapore Open Data Licence</a>. Radar colours adapted for this display. Map outlines adapted from <a href="https://www.geoboundaries.org/">geoBoundaries</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Hourly forecasts from <a href="https://open-meteo.com/en/docs#hourly_parameter_definition">Open-Meteo</a>.</div>
 </article></main><footer><a href="../../#writing">← All writing</a><a href="#map">Replay the radar ↑</a></footer>
 </body></html>
