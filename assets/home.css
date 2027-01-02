@@ -97,7 +97,9 @@ time, .section, .meta { font-size: .88rem; }
   .featured { gap: 1.25rem; }
 }
 @media (max-width: 680px) {
-  .social { display: none; }
+  .social span { display: none; }
+  .site-head { gap: .75rem; }
+  nav { gap: .9rem; font-size: .9rem; }
   .site-head { padding: .6rem 0; }
   .intro { padding-bottom: 57vw; background-size: 100%; background-position: center bottom; }
   h1 { font-size: clamp(2rem, 8.6vw, 3.3rem); }
@@ -113,5 +115,5 @@ time, .section, .meta { font-size: .88rem; }
   .card { align-items: start; gap: .6rem; }
 }
 @media (max-width: 370px) {
-  .brand, nav { gap: .55rem; font-size: .9rem; }
+  .brand, nav { gap: .5rem; font-size: .85rem; }
 }
